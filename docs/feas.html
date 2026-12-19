@@ -1,0 +1,685 @@
+<h1>第27屆生物專題題目：可行性評估與優化擴增版</h1>
+<p><strong>臺北市立麗山高中 生物科 林獻升老師</strong>　｜　製作日期：2026-12-19　｜　性質：依原始學生報告核對後，對 7 份企劃書的修訂</p>
+<h2 id="feas-h1">1. 結論摘要</h2>
+<ul>
+<li>共評估 <strong>52</strong> 個題目（含旗艦 F1/F2/F3 的原版與優化版）。A 級（建議優先開題）15 個、B 級 12 個、C 級 15 個、D 級（延後）10 個。</li>
+<li><strong>最大修正</strong>：三個旗艦題目有兩個的前提與原報告不符（19屆 GAN 未完成；大冠鷲音檔來自網路而非校內錄音庫），須縮小範圍後才可行。</li>
+<li><strong>最容易做成</strong>：A6 馬陸分解、C3 顯著性擬態量化、B8 校園綠化、D6 蛋白酶動力學、C2 氣孔 YOLO、C7 物候儀表板。這些材料、儀器、時間窗口都在校內可控。</li>
+<li><strong>需要大學實驗室或審查才能做</strong>：D1、D2、D4、D9 一律延後；涉及人體生理/臉部影像的 B4、C8、B1 須知情同意（含家長同意），不得做醫療宣稱。</li>
+<li><strong>時間急迫</strong>：A10 紅樓花現象窗口今日已近尾聲，需本週確認植株；A2/V1 蝌蚪季為 2–6 月，寒假做方法預備。</li>
+</ul>
+<h2 id="feas-h2">2. 評分方法</h2>
+<p>七個構面各 1–5 分，加權後換算 100 分：校內自主完成度 25%、時程/樣本量/季節 20%、成本設備 10%、學生技能可習得性 15%、倫理法規安全 10%、材料與本地原報告基礎 10%、原創性與科展競爭力 10%。
+等級：≥80 A（優先）；70–79 B（調整後可做）；60–69 C（縮減或拆分）；&lt;60 D（延後）。</p>
+<blockquote>
+<p>分數為評估者判斷，非客觀測量。「核對」欄 ✔ 代表已對照原始學生報告；△ 代表僅依企劃書內容推估，開題前請再查原報告。</p>
+</blockquote>
+<h2 id="feas-h3">3. 原報告 vs 企劃書：需更正的前提</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>企劃書原寫法</th>
+<th>原報告實際內容</th>
+<th>處理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1 / zoo-27（19屆）</td>
+<td>承接 GAN 區分雨傘節與白梅花蛇</td>
+<td>GAN 僅能生成數字，報告自述受科技限制無法完成；模型蛇為珊瑚蛇；實驗為野鳥（八哥/喜鵲）捕食假蛇圖，鳥對任何對比皆未攻擊</td>
+<td>不用 GAN；改顯著性＋色差＋人類 2AFC</td>
+</tr>
+<tr>
+<td>soc-06（21屆）</td>
+<td>可延伸為大樣本實驗</td>
+<td>問卷僅 n=17；70.6% 以鮮豔色判斷有毒；答案受呈現順序影響</td>
+<td>2AFC 須隨機排序、n≥30</td>
+</tr>
+<tr>
+<td>F3 / zoo-40（24屆）</td>
+<td>LSSH 大冠鷲音檔庫</td>
+<td>音檔取自網路；分析為音節計數與標本羽毛測量（T檢定 P&gt;0.5）</td>
+<td>改為自行錄音；BirdNET 已含 6,522 類，重點做閾值校準</td>
+</tr>
+<tr>
+<td>F2 / zoo-38,41</td>
+<td>LSSH 鷺科影片可標註</td>
+<td>小白鷺/夜鷺影片存在（大湖公園）；行為表為質性；無標註影格庫；黑冠麻鷺僅文獻引用</td>
+<td>縮為兩種鷺、四種行為</td>
+</tr>
+<tr>
+<td>zoo-49</td>
+<td>屬 26 屆</td>
+<td>屬 25 屆（EVAM 隨機森林，116 棵樹）；R² 多數很低（如 0.0585、0.0009）。巢數經老師確認為 80 巢（目錄的 60 巢有誤）</td>
+<td>更正屆別與巢數</td>
+</tr>
+<tr>
+<td>A6 / zoo-53（25屆）</td>
+<td>測 C:N、單寧</td>
+<td>9 種葉、餓 24 小時、餵 10 天、3 隻×3 重複；葉 pH R²=0.0002</td>
+<td>改測硬度/厚度/LMA/含水量</td>
+</tr>
+<tr>
+<td>B7 / eng-11（24屆）</td>
+<td>無膜＋咖啡渣炭＋人工尿液</td>
+<td>有膜（煤灰陶瓷隔板）、葡萄糖廢水、厭氧污泥、1000Ω、COD 分光；電極石墨紙/碳氈/碳布；北科大陳孝行教授指導</td>
+<td>先複製有膜基準，再以無膜為創新</td>
+</tr>
+<tr>
+<td>V3 / bot-10,11（颱風草）</td>
+<td>承接風力研究</td>
+<td>原報告僅解剖與氣孔分布，無風力或受力實驗</td>
+<td>視為全新設計，先做 pilot</td>
+</tr>
+<tr>
+<td>C6 / soc-07（24屆）</td>
+<td>承接刻板行為量化</td>
+<td>8×10 分鐘影片肉眼觀察，樣本很小（黑熊踱步 49%、小貓熊翻滾 42%）</td>
+<td>新拍須動物園許可</td>
+</tr>
+<tr>
+<td>V8 赫曼方格</td>
+<td>網路攝影機眼動</td>
+<td>WebGazer 平均誤差約 4°（Papoutsaki 等）；新近商用系統約 1.4–2.4°</td>
+<td>去眼動，保留 2AFC</td>
+</tr>
+</tbody>
+</table>
+<h2 id="feas-h4">4. 全題可行性總表（依分數排序）</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>編號</th>
+<th>題目</th>
+<th>分數</th>
+<th>等級</th>
+<th>核對</th>
+<th>主要風險</th>
+<th>優化處方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A6</td>
+<td>落葉種類/含水量對馬陸分解效率</td>
+<td>96.0</td>
+<td>🟢 A</td>
+<td>✔</td>
+<td>C:N、單寧校內無法測</td>
+<td>改用硬度/厚度/LMA/含水量；沿用25屆：餓24h、10天、3隻×3重複</td>
+</tr>
+<tr>
+<td>2</td>
+<td>C3</td>
+<td>Saliency Map 量化蛇類擬態斑紋</td>
+<td>93.0</td>
+<td>🟢 A</td>
+<td>✔</td>
+<td>可作 F1-Lite 核心</td>
+<td>直接納入 F1-Lite</td>
+</tr>
+<tr>
+<td>3</td>
+<td>D6</td>
+<td>鳳梨/木瓜蛋白酶水解動力學</td>
+<td>91.0</td>
+<td>🟢 A</td>
+<td>△</td>
+<td>可能與坊間重疊</td>
+<td>加入在地植物變因＋穩定性</td>
+</tr>
+<tr>
+<td>4</td>
+<td>B8</td>
+<td>校園綠化配置降溫/透水/碳匯</td>
+<td>90.0</td>
+<td>🟢 A</td>
+<td>△</td>
+<td>儀器僅需溫度記錄器</td>
+<td>分季量測</td>
+</tr>
+<tr>
+<td>5</td>
+<td>C2</td>
+<td>手機顯微影像 YOLOv8 氣孔計數</td>
+<td>89.0</td>
+<td>🟢 A</td>
+<td>△</td>
+<td>需標註≥300視野</td>
+<td>用 Roboflow；與A9共用資料</td>
+</tr>
+<tr>
+<td>6</td>
+<td>C7</td>
+<td>iNaturalist 物候儀表板</td>
+<td>84.0</td>
+<td>🟢 A</td>
+<td>△</td>
+<td>公民科學資料偏誤</td>
+<td>加入偏誤分析</td>
+</tr>
+<tr>
+<td>7</td>
+<td>F1-Lite</td>
+<td>擬態斑紋顯著性＋色差量化＋人類2AFC（DEAP/LPIPS 列選配）</td>
+<td>82.0</td>
+<td>🟢 A</td>
+<td>✔</td>
+<td>人類實驗需同意書、n≥30、隨機排序（21屆n=17且有順序效應）</td>
+<td>寒假先做 saliency+色差 MVP；2AFC 用 PsychoPy 隨機化</td>
+</tr>
+<tr>
+<td>8</td>
+<td>A4</td>
+<td>人面蜘蛛網面穩定帶／殘骸帶功能</td>
+<td>82.0</td>
+<td>🟢 A</td>
+<td>△</td>
+<td>蜘蛛季節（夏秋盛）</td>
+<td>暑假/秋季取樣，先做拍攝SOP</td>
+</tr>
+<tr>
+<td>9</td>
+<td>A5</td>
+<td>白匏子外蜜腺分泌節律與螞蟻防禦</td>
+<td>82.0</td>
+<td>🟢 A</td>
+<td>△</td>
+<td>企劃引用的「PubMed研究」未核實；近緣種野桐 Mallotus japonicus 的 EFN 傷害誘導防禦已有文獻(Yamawo 等 2019, J Plant Res)，可作對照</td>
+<td>引用改用 Yamawo 等已查證文獻；用棉棒量蜜量</td>
+</tr>
+<tr>
+<td>10</td>
+<td>A7</td>
+<td>馬纓丹花色轉換誠實訊號</td>
+<td>82.0</td>
+<td>🟢 A</td>
+<td>△</td>
+<td>花期（台灣常年但冬季減）</td>
+<td>寒假即可開始校園調查</td>
+</tr>
+<tr>
+<td>11</td>
+<td>D5</td>
+<td>臺灣茶/五辛酚類抑制α-葡萄糖苷酶</td>
+<td>82.0</td>
+<td>🟢 A</td>
+<td>△</td>
+<td>pNPG 405nm（校內已有）；酵素/試劑取得</td>
+<td>列為優先題；先做 pilot 定酵素濃度</td>
+</tr>
+<tr>
+<td>12</td>
+<td>F2-縮</td>
+<td>小白鷺＋夜鷺 4 種行為，影片依日期標註，仿 Visual WetlandBirds 結構</td>
+<td>80.0</td>
+<td>🟢 A</td>
+<td>✔</td>
+<td>需 CVAT/Roboflow 標註量；季節窗口</td>
+<td>寒假建 SOP＋每類≥150 影格；2–6月補拍</td>
+</tr>
+<tr>
+<td>13</td>
+<td>A9</td>
+<td>水泥熱島 vs 樹蔭植物氣孔可塑性</td>
+<td>80.0</td>
+<td>🟢 A</td>
+<td>△</td>
+<td>需穩定的氣孔印膜 SOP</td>
+<td>沿用校內氣孔實驗，與C2共用資料</td>
+</tr>
+<tr>
+<td>14</td>
+<td>C1</td>
+<td>BirdNET 監測金面山鳥鳴與噪音</td>
+<td>80.0</td>
+<td>🟢 A</td>
+<td>✔</td>
+<td>24屆大冠鷲音檔來自網路</td>
+<td>做閾值校準＋噪音遮蔽；錄音機自採</td>
+</tr>
+<tr>
+<td>15</td>
+<td>V7</td>
+<td>捲鬚抓握機構</td>
+<td>80.0</td>
+<td>🟢 A</td>
+<td>△</td>
+<td>—</td>
+<td>取校園植物比較</td>
+</tr>
+<tr>
+<td>16</td>
+<td>D3</td>
+<td>TCGA/GEO×天然物協同抗癌（乾式）</td>
+<td>79.0</td>
+<td>🟡 B</td>
+<td>△</td>
+<td>生物資訊技能門檻</td>
+<td>乾式版、與大學對接</td>
+</tr>
+<tr>
+<td>17</td>
+<td>A8</td>
+<td>含羞草習慣化學習持續時間</td>
+<td>78.0</td>
+<td>🟡 B</td>
+<td>△</td>
+<td>Gagliano 2014 有重現性爭議（豌豆聯想學習已被重現失敗）</td>
+<td>定位為「方法驗證＋盲測＋大樣本」，不宣稱學習</td>
+</tr>
+<tr>
+<td>18</td>
+<td>B3</td>
+<td>海藻酸鈉-明膠水凝膠敷料保水/緩釋</td>
+<td>78.0</td>
+<td>🟡 B</td>
+<td>△</td>
+<td>可能與坊間科展重疊</td>
+<td>加入在地副產物變因</td>
+</tr>
+<tr>
+<td>19</td>
+<td>V2</td>
+<td>馬陸盔甲防護強度</td>
+<td>78.0</td>
+<td>🟡 B</td>
+<td>△</td>
+<td>力學量測需治具</td>
+<td>電子秤＋砝碼</td>
+</tr>
+<tr>
+<td>20</td>
+<td>A10</td>
+<td>紅樓花自然綴化 生殖生態</td>
+<td>76.0</td>
+<td>🟡 B</td>
+<td>△</td>
+<td>綴化現象需有現成植株；觀察窗口已近尾聲（今日12/19）</td>
+<td>立即確認植株數；否則延到下一個花期</td>
+</tr>
+<tr>
+<td>21</td>
+<td>V1</td>
+<td>蝌蚪眼位與透鏡（承 16/18屆 TISF）</td>
+<td>76.0</td>
+<td>🟡 B</td>
+<td>△</td>
+<td>蝌蚪季節</td>
+<td>2–6月；承原研究</td>
+</tr>
+<tr>
+<td>22</td>
+<td>A2</td>
+<td>化學警戒訊號與水擾動對黑眶蟾蜍蝌蚪群聚</td>
+<td>74.0</td>
+<td>🟡 B</td>
+<td>△</td>
+<td>蝌蚪僅春夏季</td>
+<td>2–6月取樣；寒假預備方法</td>
+</tr>
+<tr>
+<td>23</td>
+<td>C5</td>
+<td>OpenCV/DLC 水生生物軌跡</td>
+<td>73.0</td>
+<td>🟡 B</td>
+<td>△</td>
+<td>活體倫理審查</td>
+<td>採校內自採、小量、放回</td>
+</tr>
+<tr>
+<td>24</td>
+<td>D10</td>
+<td>發酵食品乳酸菌後生元</td>
+<td>73.0</td>
+<td>🟡 B</td>
+<td>△</td>
+<td>菌種鑑定需外送</td>
+<td>以抑菌圈為主，不做醫療宣稱</td>
+</tr>
+<tr>
+<td>25</td>
+<td>A3</td>
+<td>都市溫度梯度與斯文豪氏攀蜥停棲選擇</td>
+<td>72.0</td>
+<td>🟡 B</td>
+<td>△</td>
+<td>夜間野外安全、法規</td>
+<td>校園內，夜間2人以上</td>
+</tr>
+<tr>
+<td>26</td>
+<td>C4</td>
+<td>ESP32-CAM 太陽能縮時監測</td>
+<td>71.0</td>
+<td>🟡 B</td>
+<td>△</td>
+<td>戶外電源與防水</td>
+<td>先做室內版</td>
+</tr>
+<tr>
+<td>27</td>
+<td>D7</td>
+<td>精油成分 AChE 抑制：對接＋酵素</td>
+<td>71.0</td>
+<td>🟡 B</td>
+<td>△</td>
+<td>Ellman 412nm（校內已有）；酵素試劑成本</td>
+<td>對接免實驗＋酵素驗證</td>
+</tr>
+<tr>
+<td>28</td>
+<td>B2</td>
+<td>多醣塗層抑制鏡片蛋白沉積</td>
+<td>69.0</td>
+<td>🟠 C</td>
+<td>△</td>
+<td>蛋白量測（已確認校內有590nm）</td>
+<td>牛血清蛋白＋590nm 比色</td>
+</tr>
+<tr>
+<td>29</td>
+<td>D8</td>
+<td>天然 QSI 破壞生物膜</td>
+<td>69.0</td>
+<td>🟠 C</td>
+<td>△</td>
+<td>結晶紫590nm（校內已有）；菌種安全</td>
+<td>僅用安全菌株</td>
+</tr>
+<tr>
+<td>30</td>
+<td>A1</td>
+<td>外來入侵種斑腿樹蛙 vs 本土樹蛙蝌蚪競爭</td>
+<td>67.0</td>
+<td>🟠 C</td>
+<td>△</td>
+<td>外來種飼養與野放風險</td>
+<td>僅做野外調查版，不帶回飼養</td>
+</tr>
+<tr>
+<td>31</td>
+<td>A11</td>
+<td>姑婆芋葉鞘積水微型食物網</td>
+<td>66.0</td>
+<td>🟠 C</td>
+<td>△</td>
+<td>水生無脊椎辨識困難</td>
+<td>限定到目/科層級</td>
+</tr>
+<tr>
+<td>32</td>
+<td>A12</td>
+<td>地衣/蘚苔作為內湖空污指標</td>
+<td>66.0</td>
+<td>🟠 C</td>
+<td>△</td>
+<td>種類辨識與對照點難</td>
+<td>選3–5個固定樣站、拍照鑑定</td>
+</tr>
+<tr>
+<td>33</td>
+<td>V3</td>
+<td>颱風草擋風面板（風阻＋降溫）</td>
+<td>66.0</td>
+<td>🟠 C</td>
+<td>✔</td>
+<td>原13/15屆僅解剖/氣孔，無風力實驗；全新設計</td>
+<td>先做風洞 pilot：F=½ρC_dAv²≈0.18N（10×10cm,5m/s）可用電子秤量</td>
+</tr>
+<tr>
+<td>34</td>
+<td>V6</td>
+<td>蜘蛛絲集霧</td>
+<td>66.0</td>
+<td>🟠 C</td>
+<td>△</td>
+<td>集霧結果重現性差</td>
+<td>先 pilot 定重複性</td>
+</tr>
+<tr>
+<td>35</td>
+<td>F2原版</td>
+<td>LSSH 鷺科水鳥行為資料集（多物種多行為）</td>
+<td>64.0</td>
+<td>🟠 C</td>
+<td>✔</td>
+<td>無標註影格庫；黑冠麻鷺無自有影片；行為與季節相依</td>
+<td>縮為 F2-縮</td>
+</tr>
+<tr>
+<td>36</td>
+<td>B5</td>
+<td>生物炭/幾丁聚醣濾柱攔截微塑膠</td>
+<td>64.0</td>
+<td>🟠 C</td>
+<td>△</td>
+<td>微塑膠定量困難</td>
+<td>用螢光微珠替代、定性比較</td>
+</tr>
+<tr>
+<td>37</td>
+<td>B7</td>
+<td>無膜連續流咖啡渣生物炭 MFC</td>
+<td>64.0</td>
+<td>🟠 C</td>
+<td>✔</td>
+<td>24屆原型為有膜(煤灰陶瓷)、葡萄糖廢水、1000Ω、石墨/碳布電極；無膜+咖啡渣炭為全新設計</td>
+<td>先重現有膜基準，再把「無膜」當創新變因</td>
+</tr>
+<tr>
+<td>38</td>
+<td>V4</td>
+<td>壁虎對光反應</td>
+<td>62.0</td>
+<td>🟠 C</td>
+<td>△</td>
+<td>活體倫理</td>
+<td>短時觀察、放回</td>
+</tr>
+<tr>
+<td>39</td>
+<td>V5</td>
+<td>蟾蜍對光反應</td>
+<td>62.0</td>
+<td>🟠 C</td>
+<td>△</td>
+<td>活體倫理</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>40</td>
+<td>B1</td>
+<td>IMU 手套量化手震顫與被動減震</td>
+<td>60.0</td>
+<td>🟠 C</td>
+<td>△</td>
+<td>涉人體量測與知情同意；不可宣稱醫療</td>
+<td>改為「模擬震顫平台」+健康成人同意</td>
+</tr>
+<tr>
+<td>41</td>
+<td>B6</td>
+<td>固定化油脂分解菌晶球處理廢油</td>
+<td>60.0</td>
+<td>🟠 C</td>
+<td>△</td>
+<td>微生物安全等級</td>
+<td>僅用商品化安全菌種</td>
+</tr>
+<tr>
+<td>42</td>
+<td>C6</td>
+<td>SuperAnimal 刻板行為熵值分析</td>
+<td>60.0</td>
+<td>🟠 C</td>
+<td>✔</td>
+<td>SuperAnimal(Nat Commun 2024)真實存在可零標註；但動物園新拍須許可；24屆原資料僅肉眼</td>
+<td>先用公開影片或校內可得動物練法，再爭取動物園許可</td>
+</tr>
+<tr>
+<td>43</td>
+<td>V8</td>
+<td>赫曼方格感知（含視線追蹤）</td>
+<td>57.0</td>
+<td>🔴 D</td>
+<td>△</td>
+<td>WebGazer 誤差約 3.7–4.2°，不足以量化</td>
+<td>去眼動，保留 2AFC 心理物理</td>
+</tr>
+<tr>
+<td>44</td>
+<td>F3a原版</td>
+<td>自訓大冠鷲鳴聲 CNN／Perch 嵌入</td>
+<td>56.0</td>
+<td>🔴 D</td>
+<td>✔</td>
+<td>音檔來自網路非校內；BirdNET v2.4 已含 6,522 類，自訓多餘</td>
+<td>併入 C1</td>
+</tr>
+<tr>
+<td>45</td>
+<td>C8</td>
+<td>MediaPipe 眼動 × RF 視覺疲勞</td>
+<td>55.0</td>
+<td>🔴 D</td>
+<td>△</td>
+<td>涉學生臉部影像；WebGazer 誤差約 4°</td>
+<td>降為頭姿/眨眼頻率；須同意</td>
+</tr>
+<tr>
+<td>46</td>
+<td>B4</td>
+<td>PPG/GSR 舒壓介入自律神經</td>
+<td>53.0</td>
+<td>🔴 D</td>
+<td>△</td>
+<td>涉學生生理資料，須知情同意＋家長同意，不得作醫療宣稱</td>
+<td>降為有同意書的小樣本探索</td>
+</tr>
+<tr>
+<td>47</td>
+<td>F1原版</td>
+<td>多智能體 AI 對抗擬態（GAN/DEAP/LPIPS/FGSM 全做）</td>
+<td>52.0</td>
+<td>🔴 D</td>
+<td>✔</td>
+<td>19屆GAN僅生成數字、未完成；前提「承接GAN辨識」不成立</td>
+<td>改為 F1-Lite</td>
+</tr>
+<tr>
+<td>48</td>
+<td>F3b原版</td>
+<td>動物園刻板行為 YOLO-Pose＋FFT</td>
+<td>48.0</td>
+<td>🔴 D</td>
+<td>✔</td>
+<td>需新拍攝與動物園許可；24屆原資料為肉眼8×10分鐘</td>
+<td>併入 C6</td>
+</tr>
+<tr>
+<td>49</td>
+<td>D2</td>
+<td>帕金森氧化壓力模型行為篩選</td>
+<td>42.0</td>
+<td>🔴 D</td>
+<td>△</td>
+<td>動物模型</td>
+<td>延後或改為酵母</td>
+</tr>
+<tr>
+<td>50</td>
+<td>D9</td>
+<td>環境水體 噬菌體分離</td>
+<td>39.0</td>
+<td>🔴 D</td>
+<td>△</td>
+<td>須大學實驗室與PHBA</td>
+<td>延後</td>
+</tr>
+<tr>
+<td>51</td>
+<td>D1</td>
+<td>斑馬魚/線蟲多酚代謝保護</td>
+<td>37.0</td>
+<td>🔴 D</td>
+<td>△</td>
+<td>須大學實驗室提供線蟲</td>
+<td>延後，待合作</td>
+</tr>
+<tr>
+<td>52</td>
+<td>D4</td>
+<td>益生菌SCFA/靈芝蛋白抗發炎</td>
+<td>37.0</td>
+<td>🔴 D</td>
+<td>△</td>
+<td>RAW264.7 需 BSL-2 大學實驗室</td>
+<td>延後</td>
+</tr>
+</tbody>
+</table>
+<h2 id="feas-h5">5. 建議開題組合與時程</h2>
+<ol>
+<li><strong>穩健主力（A 級，校內即可完成）</strong>：A6、C3→F1-Lite、B8、C2＋A9、D5、D6、C7、A4/A5/A7。</li>
+<li><strong>旗艦（縮小版）</strong>：F1-Lite（顯著性＋2AFC）、F2-縮（兩種鷺×四行為）、C1（BirdNET 閾值校準，含 F3a）。</li>
+<li><strong>需先 pilot</strong>：V3（風阻）、V6（集霧）、B7（先做有膜基準）。</li>
+<li><strong>等待外部資源</strong>：D1/D2/D4/D9（大學實驗室）、C6（動物園許可）、B4/C8（同意書）。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>階段</th>
+<th>月份</th>
+<th>要做的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>立題</td>
+<td>12–1</td>
+<td>查原報告、取得同意書、確認 A10 植株</td>
+</tr>
+<tr>
+<td>寒假 MVP</td>
+<td>1–2</td>
+<td>每題做最小可行實驗（5–10 筆數據）、標註 SOP、Colab 範本</td>
+</tr>
+<tr>
+<td>正式收樣</td>
+<td>2–6</td>
+<td>蝌蚪季（A2/V1）、鷺類繁殖季（F2）、全樣本收集</td>
+</tr>
+<tr>
+<td>暑假衝刺</td>
+<td>7–8</td>
+<td>統計、報告、F1 選配（DEAP/LPIPS）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="feas-h6">6. 旗艦優化版細節</h2>
+<p><strong>F1-Lite</strong>：(1) 取 10–15 種台灣蛇（毒/無毒）與環境背景照；(2) 以顯著性模型與 CIELAB 色差量化斑紋與背景對比；(3) PsychoPy 2AFC：受試者判斷「像毒蛇」，隨機順序、n≥30、需同意書；(4) 相關分析：顯著性/色差 vs 人類判斷；(5) 選配：DEAP 參數化演化出最誤導的斑紋，LPIPS 作感知距離。<strong>不使用 GAN。</strong></p>
+<p><strong>F2-縮</strong>：小白鷺與夜鷺；行為：覓食、休息、驅趕、理羽；影片逐支記錄日期/時間/地點；每類≥150 影格，CVAT 標註，YOLOv8 + ByteTrack 做追蹤；結構仿 Visual WetlandBirds Dataset（Sci Data 2025，178 支影片、13 種、7 行為）。以 zoo-38 的「每 5 分鐘驅趕次數」為既有基準，可驗證性高。</p>
+<p><strong>C1（含 F3a）</strong>：用 BirdNET 既有類別，不自訓大冠鷲；自己錄音；研究問題是不同信心閾值下的偵測率/誤報率與噪音（交通、雨）遮蔽效應。Perch 2.0（Google DeepMind 2025）可作嵌入比較，選配。</p>
+<h2 id="feas-h7">7. 需老師確認</h2>
+<ol>
+<li>（已確認）校內有 405/412/590 nm 讀值設備，D5/D7/D8/B2 已上調評分；請再確認是比色皿分光光度計或 96 孔讀盤機，以決定樣本通量。</li>
+<li>（已確認）zoo-49 為 80 巢，已更正。</li>
+<li>動物園拍攝許可、大學實驗室名額、同意書與家長同意流程（臺灣高中實為知情同意＋校內審查，非正式 IRB）。</li>
+<li>原報告尚未讀：13、16、18 屆（V1、V3 部分核對僅憑目錄摘要）；26 屆資料夾無報告。</li>
+<li>Wiki 寫回依交接手冊，待老師確認後才做。</li>
+</ol>
+<h2 id="feas-h8">參考來源</h2>
+<ul>
+<li>Ye et al. 2024, SuperAnimal, Nat Commun 15:5165, doi:10.1038/s41467-024-48792-2</li>
+<li>Papoutsaki et al., WebGazer（平均誤差約 4.17°）；Kaduk et al. 2023, Behav Res Methods, doi:10.3758/s13428-023-02237-8（1.4°）</li>
+<li>Yamawo et al. 2019, J Plant Res 132:499–507, doi:10.1007/s10265-019-01119-5</li>
+<li>Markel 2020, eLife 57614（豌豆聯想學習重現失敗）；Gagliano et al. 2014, Oecologia 175:63–72</li>
+<li>Perch 2.0, arXiv:2508.04665；Visual WetlandBirds Dataset, Sci Data 2025</li>
+<li>麗山高中 10高二成果報告書：第19、21、23、24、25屆（含動物/醫學/植物合集）</li>
+</ul>

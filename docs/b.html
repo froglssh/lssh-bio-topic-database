@@ -1,0 +1,211 @@
+<h1>麗山高中第 27 屆生物專題題目專冊 B｜醫學工程與環境工程研究（8 組）</h1>
+<blockquote>
+<p><strong>專冊定位</strong>：本冊整合 <strong>醫學工程（ENBM / TMED，4 組）</strong> 與 <strong>環境工程（ENEV / EGSD，4 組）</strong>，對接麗山歷屆得獎率最高的工程應用 DNA（工程環境類歷屆得獎率 <strong>100%</strong>）。<br />
+<strong>實作原則</strong>：嚴守高中 108 課綱程度、<strong>麗山校內可完成 80–95% 主實驗</strong>、一年期程（每週連續 3 小時＋寒暑假）、無毒安全替代物、並附大臺北在職教授與建議借測儀器。<br />
+<strong>系列導覽</strong>：專冊 A（純生物與生態行為 12 組）｜<strong>專冊 B（醫學工程與環境工程 8 組）</strong>｜專冊 C（AI 資訊與生物學自動化 8 組）。</p>
+</blockquote>
+<hr />
+<h2 id="b-h1">一、工程類科展致勝框架：史丹佛 SRI「NABC 價值模型」</h2>
+<p>綜合 <code>14科展輔導</code> 知識庫 <code>02_工程力學ETSD</code>、<code>05_環境工程ENEV</code> 與 <code>17_生醫工程ENBM</code> 手冊，所有工程類作品必須回答四件事：
+1. <strong>Need（量化痛點）</strong>：現有方案有什麼具體缺陷？（如「市售敷料保水率低／濾膜壓降過高／穿戴感測器價格破萬」）。
+2. <strong>Approach（原創架構）</strong>：提出材料配方、結構幾何或連續流反應器設計，<strong>拒絕套裝零件拼裝</strong>。
+3. <strong>Benefit（定量效益）</strong>：與<strong>商業對照組</strong>比較，列出提升百分比（例如「蛋白沉積降低 42%」、「功率密度提升 1.6 倍」）。
+4. <strong>Competition &amp; Safety（競品對標與安全）</strong>：清楚標出成本、重複使用次數與 IRB／BSL-1 安全邊界。</p>
+<hr />
+<h2 id="b-h2">二、醫學工程組（B1–B4｜ENBM / TMED）</h2>
+<h3 id="b-h3">B1｜低成本穿戴式 IMU 手套量化手部震顫與被動減震設計</h3>
+<ul>
+<li><strong>承襲基礎</strong>：<code>med-04/05</code>（帕金森氏症研究）、<code>soc-08</code>（BCI 腦機介面）。</li>
+<li><strong>建議題目</strong>：結合低成本六軸慣性感測器（IMU）手套與被動阻尼結構對模擬手部震顫（4–8 Hz）之訊號濾波及減震效能評估<br />
+<em>(Low-Cost Wearable IMU Glove and Passive Damping Design for Quantifying and Attenuating Simulated 4–8 Hz Hand Tremor)</em></li>
+<li><strong>對應學門與 SDGs</strong>：<code>ENBM</code>（生醫工程）｜<strong>SDG 3</strong>（銀髮健康與照護輔具）。</li>
+<li><strong>2020–2026 研究依據</strong>：2025–2026 最新穿戴研究使用低價微控制器（如 <strong>ESP32 / Arduino Nano 33 BLE</strong>）搭配 MEMS IMU 感測器，於裝置端萃取時域（RMS）與頻域（FFT 主頻 4–8 Hz）特徵量化帕金森震顫嚴重度，大幅降低居家監測成本。(<a href="#">ResearchGate</a>)</li>
+<li><strong>高中實驗設計</strong>：<strong>不需招募帕金森病患！</strong>改以「小型偏心馬達＋彈簧機械臂模擬 4–8 Hz 手部震顫台」作為標準化測試平台，比較不同配重／海綿／橡膠阻尼環／TPU 3D 列印網格套環之減震率；由 ESP32＋MPU6050 擷取加速度波形，經 Python 簡易帶通濾波與 FFT 計算震幅衰減比例（dB 或 %）。對照組＝無阻尼手套。</li>
+<li><strong>器材與預算（約 NT$ 1,800–3,000）</strong>：ESP32 或 Arduino、MPU6050/BMI270 六軸感測模組（NT$ 150）、偏心震動馬達＋調速器、運動手套、TPU 阻尼墊材／配重塊。</li>
+<li><strong>大臺北對應教授</strong>：<strong>林啟萬 教授</strong>（臺大醫工系，醫用微感測系統）、<strong>王兆麟 教授</strong>（臺大醫工系，生物力學）、<strong>郭重顯 教授</strong>（臺大機械系，軟式/穿戴機構）。</li>
+<li><strong>一年時程</strong>：Phase 1 完成 MPU6050 讀值與模擬震顫手臂 → 寒假完成 FFT 頻譜程式與基準波形 MVP → Phase 3 測試 4 種阻尼幾何與質量（<em>n</em> = 5）→ 暑假補做「正常手寫螺旋測試」評估佩戴舒適度（組員自測）。</li>
+<li><strong>倫理／SRC</strong>：採用<strong>機械模擬手臂</strong>測試震顫，無須病患 IRB，校內 100% 獨立安全完成！</li>
+</ul>
+<h3 id="b-h4">B2｜天然多醣塗層抑制鏡片蛋白沉積與親水性改善</h3>
+<ul>
+<li><strong>承襲基礎</strong>：<code>eng-09</code>（第 19 屆海藻酸鈉與卡拉膠對角膜塑型片表面物化性質之影響）。</li>
+<li><strong>建議題目</strong>：海藻酸鈉／卡拉膠／玻尿酸天然多醣複合塗層對硬式隱形眼鏡模擬基材（PMMA）潤濕性與人工淚液蛋白沉積之抑制效果<br />
+<em>(Natural Polysaccharide Coatings on PMMA Lens Substrates: Surface Wettability and Anti-Fouling Against Artificial Tear Proteins)</em></li>
+<li><strong>對應學門與 SDGs</strong>：<code>ENBM</code> / <code>CHEM</code>｜<strong>SDG 3</strong>（眼視光生醫材料）。</li>
+<li><strong>高中實驗設計</strong>：延續 <code>eng-09</code> 改用平價 <strong>PMMA 壓克力圓片</strong>（模擬硬式角膜塑型片材質）進行不同濃度天然多醣浸泡／交聯塗層（海藻酸鈉、卡拉膠、玻尿酸低濃度安全試劑）；量測 ① 水滴接觸角（手機微距側面照＋ImageJ Contact Angle 插件）、② 浸泡含<strong>溶菌酶（Lysozyme）或蛋白標準液</strong>之模擬人工淚液 24/48 小時後，以分光光度計或考馬斯亮藍簡易比色法測蛋白殘留/吸附量。對照組＝未塗層 PMMA 片。</li>
+<li><strong>器材與預算（約 NT$ 2,000–3,500）</strong>：PMMA 光學圓片、海藻酸鈉/卡拉膠/食品或試藥級玻尿酸、氯化鈣、模擬人工淚液鹽類、蛋白檢測試劑（校內/化工行）、手機微距鏡頭。</li>
+<li><strong>大臺北對應教授</strong>：<strong>林峯輝 教授</strong>（臺大醫工系，生醫材料與水凝膠）、<strong>陳賢燁 教授</strong>（臺大化工系，生醫表面改質與鍍膜，<a href="https://www.ntubbel.tw/">ntubbel.tw</a>）。</li>
+<li><strong>一年時程</strong>：Phase 1 練習 ImageJ 測接觸角與塗層均勻度 → 寒假完成單一多醣親水穩定性測試 MVP → Phase 3 測試蛋白吸附曲線與「清水沖洗 7 次」塗層耐久度 → 暑假預約大學借測<strong>光學接觸角儀</strong>校準校內數值。</li>
+<li><strong>倫理／SRC</strong>：<strong>全體外模擬材料實驗</strong>，無須人體眼角膜測試，完全符合生醫安全規範。</li>
+</ul>
+<h3 id="b-h5">B3｜海藻酸鈉—明膠複合水凝膠傷口敷料之保水與緩釋動力學</h3>
+<ul>
+<li><strong>承襲基礎</strong>：<code>med-03</code>（眼球僵硬度）、<code>bot-39</code>（蕈類受力回彈）、21 屆微針貼片概念。</li>
+<li><strong>建議題目</strong>：海藻酸鈉—明膠雙交聯比率對水凝膠敷料溶脹保水率、抗壓回彈性及天然抗氧化成分（薑黃素／維生素 C）緩釋動力學之影響<br />
+<em>(Alginate–Gelatin Composite Hydrogel Wound Dressings: Optimizing Swelling Capacity, Elasticity, and Sustained Release Kinetics)</em></li>
+<li><strong>對應學門與 SDGs</strong>：<code>ENBM</code> / <code>CHEM</code>｜<strong>SDG 3</strong>（慢性傷口照護材料）。</li>
+<li><strong>2020–2026 研究依據</strong>：2026 年最新研究證實<strong>明膠與海藻酸鈉互穿雙交聯網絡（IPN）</strong>可同時提供高吸水溶脹率、良好機械完整性，並以擴散主導機制實現溫和的傷口活性成分持續釋放。(<a href="#">NIH/PubMed</a>)</li>
+<li><strong>高中實驗設計</strong>：改變海藻酸鈉：明膠比例（如 3:1 / 2:2 / 1:3）與 CaCl₂ 交聯時間（5 / 15 / 30 分鐘），包覆無毒易測的<strong>維生素 C 或薑黃素/蝶豆花花青素</strong>作為模型藥物；量測 ① 模擬體液（PBS）浸泡 24 小時之溶脹率（Swelling %）、② 48 小時水分散失保水率、③ 校內推拉力計/掛重法測抗拉斷裂力、④ 分光光度計（或手機 RGB 比色校正曲線）繪製 0–24 小時累積釋放曲線並擬合簡易零級/一級擴散模式。對照組＝市售紗布與單純海藻酸鈉膠。</li>
+<li><strong>器材與預算（約 NT$ 1,800–3,000）</strong>：海藻酸鈉、明膠、氯化鈣、PBS 錠、維生素 C/薑黃素、電子天平、手機比色箱/校內簡易分光光度計、推拉力計。</li>
+<li><strong>大臺北對應教授</strong>：<strong>徐善慧 特聘教授</strong>（臺大高分子所/醫工所，智能水凝膠）、<strong>林峯輝 教授</strong>（臺大醫工系，生醫水凝膠與藥物釋放）。</li>
+<li><strong>一年時程</strong>：Phase 1 建立比色標準曲線並試做成型 → 寒假完成 3 比例溶脹與保水 MVP → Phase 3 完成釋放動力學曲線＋向大學借測 1 次<strong>萬能試驗機</strong>壓縮曲線 → 暑假比較與市售敷料之成本效益。</li>
+<li><strong>倫理／SRC</strong>：<strong>全體外無細胞安全實驗</strong>（不宣稱「治癒糖尿病潰瘍神藥」，僅量化材料物性與釋放速率）。</li>
+</ul>
+<h3 id="b-h6">B4｜低成本 PPG 與 GSR 生理感測評估高中生舒壓介入之自律神經變化</h3>
+<ul>
+<li><strong>承襲基礎</strong>：<code>soc-02</code>（第 18 屆痛經對認知網絡之影響）、<code>soc-08</code>（情緒辨識 BCI）。</li>
+<li><strong>建議題目</strong>：運用低成本光體積變化描記（PPG）與皮膚電反應（GSR）感測器比較不同呼吸節律與自然音景對高中生心率變異度（HRV）之調節效益<br />
+<em>(Low-Cost PPG and GSR Biosensors to Evaluate the Effects of Paced Breathing and Nature Soundscapes on Heart Rate Variability in High School Students)</em></li>
+<li><strong>對應學門與 SDGs</strong>：<code>ENBM</code> / <code>BEHA</code>｜<strong>SDG 3</strong>（青少年心理健康與壓力管理）。</li>
+<li><strong>高中實驗設計</strong>：使用 Arduino＋脈搏感測模組（如 MAX30102）＋簡易指夾 GSR 皮膚電阻模組，自寫 Python 計算心跳間期標準差（SDNN / RMSSD，簡易 HRV 指標）；招募 25–30 名簽署同意書之同學，於相同安靜教室內執行隨機順序「靜坐基線 3 分鐘 → 簡易專注計時小任務（輕微認知負荷）→ 隨機介入（4-7-8 慢呼吸 / 森林白噪音 / 無介入對照組）5 分鐘」。比較前後 HRV 回復率與皮膚電導下降率。</li>
+<li><strong>器材與預算（約 NT$ 1,500–2,500）</strong>：Arduino UNO/ESP32、MAX30102 PPG 模組（NT$ 200）、GSR 模組（NT$ 250）、耳罩式耳機、自製防動干擾指夾。</li>
+<li><strong>大臺北對應教授</strong>：<strong>林啟萬 教授</strong>（臺大醫工系，生醫感測與訊號）、<strong>李俊仁 副教授</strong>（臺師大心輔系，認知神經，麗山名冊）、<strong>林正昌 教授</strong>（臺師大心輔系，實驗心理與統計，麗山名冊）。</li>
+<li><strong>一年時程</strong>：Phase 1 完成訊號濾波去除雜訊＋<strong>11 月完成 IRB 知情同意審查</strong> → 寒假以組員驗證「運動前後」脈搏波準確度 MVP → Phase 3（3–5 月段考前壓力期！）收滿 25–30 名同學數據 → 暑假分析並提出校園舒壓微介入建議。</li>
+<li><strong>倫理／SRC</strong>：<strong>必須匿名化、事前簽署家長與學生知情同意書</strong>；<strong>嚴禁</strong>宣稱具醫療診斷功能，僅定位為生理健康回饋與壓力量測輔助工具。</li>
+</ul>
+<hr />
+<h2 id="b-h7">三、環境工程組（B5–B8｜ENEV / EGSD）</h2>
+<h3 id="b-h8">B5｜咖啡渣／落葉生物炭結合幾丁聚醣多孔濾柱連續流攔截微塑膠</h3>
+<ul>
+<li><strong>承襲基礎</strong>：<code>eng-10</code>（微粒塑膠毒理）、<code>bio-03</code>（五辛植物吸附）。</li>
+<li><strong>建議題目</strong>：咖啡渣生物炭—幾丁聚醣複合多孔濾柱於連續流條件下攔截水中微塑膠與有機染料之效率及反洗再生評估<br />
+<em>(Coffee-Ground Biochar–Chitosan Composite Columns for Continuous-Flow Microplastic and Dye Removal: Efficiency and Backwash Regeneration)</em></li>
+<li><strong>對應學門與 SDGs</strong>：<code>ENEV</code>｜<strong>SDG 6</strong>（潔淨水質）、<strong>SDG 12</strong>（循環廢棄物）、<strong>SDG 14</strong>（減少塑膠入海）。</li>
+<li><strong>2020–2026 研究依據</strong>：2022–2025 年多篇綜述指出，生物炭結合幾丁聚醣可透過「<strong>多孔物理截留＋氨基正電靜電吸附（–NH₃⁺）＋疏水/氫鍵交互作用</strong>」協同攔截微塑膠與洗衣廢水微纖維，效能顯著優於單純砂濾或未改質生物炭。(<a href="#">MDPI</a>、<a href="#">Ecoton Journal</a>)</li>
+<li><strong>高中實驗設計</strong>：用<strong>連續流注射筒/壓克力濾柱</strong>（拒絕單純燒杯靜態攪拌！），比較「石英砂控制組 / 純咖啡渣炭 / 純幾丁聚醣 / 咖啡渣炭+幾丁聚醣複合濾柱」；以固定濃度聚苯乙烯微球（或染色磨細塑膠微粒＋亞甲藍染料模擬複合污染）依 2 種流速通過濾柱，量測 ① 濾液顯微計數／分光光度計濁度去除率、② 濾柱壓降（水柱高度差）、③ <strong>3 次清水反洗再生後之保留效率</strong>。</li>
+<li><strong>器材與預算（約 NT$ 2,000–3,500）</strong>：咖啡渣、低成本幾丁聚醣粉末（化工行）、1% 醋酸溶液、透明壓克力管/大針筒、鐵架台與點滴控速管、標準微塑膠粒（安全聚苯乙烯，實驗室回收封存絕不排入水槽！）、亞甲藍、分光光度計/手機比色。</li>
+<li><strong>大臺北對應教授</strong>：<strong>侯嘉洪 特聘教授</strong>（臺大環工所，環境奈米與水處理）、<strong>林郁真 特聘教授</strong>（臺大環工所，新興污染物與微量分析）、<strong>郭俞麟 特聘教授</strong>（臺科大機械系，咖啡渣生物炭熱解）。</li>
+<li><strong>一年時程</strong>：Phase 1 製作咖啡渣炭並架設 4 支平行濾柱 → 寒假完成染料吸附標準曲線與 MVP → Phase 3 完成微塑膠連續流攔截＋反洗 3 次循環測試＋申請大學借測 1 次 <strong>SEM</strong> 看孔隙與截留畫面 → 暑假計算「每公克濾材可處理水量與成本」。</li>
+<li><strong>倫理／SRC</strong>：<strong>微塑膠實驗廢水必須嚴格過濾乾燥封存回收，絕不可直接倒入排水溝</strong>！</li>
+</ul>
+<h3 id="b-h9">B6｜固定化校園油脂分解菌晶球處理餐飲廢油之重複使用效能</h3>
+<ul>
+<li><strong>承襲基礎</strong>：<code>eng-04</code>（除油利器：環境中降解油污微生物）、<code>eng-03</code>（土壤原生菌分解）。</li>
+<li><strong>建議題目</strong>：海藻酸鈉包埋校園油脂槽原生除油菌群晶球對餐飲廢油降解率、最佳 pH 條件與連續循環壽命之研究<br />
+<em>(Alginate-Immobilized Native Lipolytic Bacteria Beads for Kitchen Grease Wastewater Degradation: pH Optimization and Reusability)</em></li>
+<li><strong>對應學門與 SDGs</strong>：<code>ENEV</code> / <code>MCRO</code>｜<strong>SDG 6</strong>、<strong>SDG 12</strong>。</li>
+<li><strong>研究切角</strong>：麗山過去已做過「篩選除油菌」，但游離菌液沖走即失效。本題升級為<strong>環境工程固定化生物膜技術</strong>：將安全篩選之原生菌（或安全商用油脂分解益生菌對照）包埋進海藻酸鈉晶球，檢驗能否重複回收使用並加速學校／餐廳截油槽油脂降解。</li>
+<li><strong>高中實驗設計</strong>：比較「游離菌液」、「無菌空白海藻酸鈉晶球（物理吸附對照組）」與「包埋菌晶球」於不同 pH（5 / 7 / 9）與曝氣條件下處理定量沙拉油乳化液；以<strong>重量萃取法（正己烷或環保乙醇/比重法）或乳化層厚度＋脂肪酶活性簡易比色</strong>追蹤 7 天降解率，並連續更換廢油測試 <strong>3 個循環</strong>之穩定度。</li>
+<li><strong>器材與預算（約 NT$ 2,000–3,500）</strong>：海藻酸鈉、氯化鈣、滴定管、三角錐瓶、小型打氣幫浦（水族用 NT$ 300）、震盪器（校內）、pH 緩衝液與試紙、食用沙拉油、無菌培養基。</li>
+<li><strong>大臺北對應教授</strong>：<strong>吳蕙芬 教授</strong>（臺大農化系，環境微生物降解，麗山名冊）、<strong>陳孝行 特聘教授</strong>（北科大環工所，水處理生物技術）。</li>
+<li><strong>一年時程</strong>：Phase 1 學習基礎無菌操作與安全菌種確認（BSL-1）→ 寒假製作晶球強度測試 MVP → Phase 3 完成 3 種 pH＋3 循環連續降解測試 → 暑假建立「除油率 vs 晶球破裂率」與截油槽應用設計草圖。</li>
+<li><strong>倫理／SRC</strong>：<strong>必須嚴守 BSL-1 生物安全規範</strong>（不可培養不明致病菌於高營養血培養基；實驗後所有菌液與晶球須高溫高壓滅菌後方可廢棄；<strong>須經校內生物老師核准簽署</strong>）。</li>
+</ul>
+<h3 id="b-h10">B7｜雙槽無膜連續流咖啡渣生物炭微生物燃料電池（MFC）</h3>
+<ul>
+<li><strong>承襲基礎</strong>：<code>eng-08</code>（19屆 TISF 三等／巴西一等）、<code>eng-11</code>（24屆北市特優／全國佳作／北京二等）。</li>
+<li><strong>建議題目</strong>：無膜雙槽連續流架構搭配咖啡渣生物炭陽極對人工合成尿液產電穩定性、內電阻與氨氮去除效益分析  <blockquote>
+<p>⚠️ <strong>原報告核對更正（2026-12-19）</strong>：24 屆 eng-11 原型為「有膜」（煤灰陶瓷隔板）、葡萄糖人工廢水、厭氧污泥、1000 Ω，電極為石墨紙/碳氈/碳布。「無膜＋咖啡渣炭＋人工尿液」為全新設計，建議先重現有膜基準，再把無膜當創新變因。</p>
+</blockquote>
+</li>
+</ul>
+<p><em>(Membrane-Less Continuous-Flow Microbial Fuel Cells with Coffee-Ground Biochar Anodes for Synthetic Urine Remediation and Power Recovery)</em>
+- <strong>對應學門與 SDGs</strong>：<code>ENEV</code> / <code>EGSD</code>｜<strong>SDG 6, 7, 13</strong>。
+- <strong>2020–2026 研究依據</strong>：Mkilima &amp; Baimukasheva (2025, <em>JEENG</em>) 與 Walter et al. (2023, <em>J. Power Sources</em>) 均強調將 MFC 從批次靜態推向<strong>連續流多腔體＋低成本生物炭電極</strong>，兼顧水質淨化與長時間低成本穩定產電。(<a href="#">JEENG</a>)
+- <strong>高中實驗設計</strong>：<strong>全程使用標準「人工合成尿液」</strong>（避免臭味、衛生風險與組成變動！）；比較「商業石墨氈陽極 vs 咖啡渣炭塗覆不鏽鋼網陽極 vs 未炭化咖啡渣組」，搭配點滴瓶控速連續滴注（10 vs 30 mL/h），量測開路電壓、切換外電阻繪製<strong>極化曲線與功率密度（P = V²/R·A）</strong>、14 天連續衰減率、以及進出水氨氮/pH 比色差異。
+- <strong>器材與預算（約 NT$ 3,000–5,500）</strong>：透明密封槽、點滴控速器/迷你蠕動幫浦、石墨氈與不鏽鋼網、三用電錶、多種阻值電阻、氨氮比色包、人工合成尿液藥品（尿素/NaCl/磷酸鹽）。
+- <strong>大臺北對應教授</strong>：<strong>侯嘉洪 特聘教授</strong>（臺大環工所，環境電化學）、<strong>官崇煜 副教授</strong>（臺大森林系，植物 MFC 與生物炭）、<strong>郭俞麟 特聘教授</strong>（臺科大機械系，咖啡渣生物炭）、<strong>吳蕙芬 教授</strong>（臺大農化系，微生物安全）。
+- <strong>一年時程</strong>：Phase 1 炭化咖啡渣與組裝 3 槽平行系統 → 寒假完成底泥接種啟動 MVP → Phase 3 測極化曲線、流速對比與 4–5 月借測大學 <strong>COD/SEM</strong> → 暑假完成「單位成本產電量（mW/NT$）」對標。
+- <strong>倫理／SRC</strong>：改用人工合成尿液大幅降風險；天然池塘底泥菌群操作依 BSL-1 規範，廢液滅菌處理。</p>
+<h3 id="b-h11">B8｜麗山校園綠化配置之微氣候降溫、透水儲水與碳匯工程評估</h3>
+<ul>
+<li><strong>承襲基礎</strong>：<code>bot-42</code>（第 24 屆校園樹木固碳量）、<code>eco-02</code>（麗山生態池）。</li>
+<li><strong>建議題目</strong>：都市校園不同鋪面與綠化配置（喬木冠層、綠屋頂／草地與透水鋪面）對地表熱環境、暴雨逕流延遲與建築節能效益之量化評估<br />
+<em>(Microclimate Cooling, Stormwater Retention, and Carbon Sink Trade-offs Across Urban Campus Green Infrastructure Configurations)</em></li>
+<li><strong>對應學門與 SDGs</strong>：<code>ENEV</code> / <code>EAEV</code>｜<strong>SDG 11</strong>（韌性城市）、<strong>SDG 13</strong>（氣候行動）。</li>
+<li><strong>研究切角</strong>：結合 <code>bot-42</code> 的「碳匯」與<strong>建築物理微氣候／海綿校園工程</strong>，讓環境工程不只談污廢水，也能做出極具政策說服力的「校園降溫減碳改善方案」！（麗山學務衛生知識庫亦有綠屋頂紀錄可串接。）</li>
+<li><strong>高中實驗設計</strong>：於麗山校園選定 4 類代表微棲地（柏油/水泥廣場、透水磚/草地、生態池周邊、喬木濃密遮蔭區），① 以「溫濕度＋黑球/紅外線測溫」連續測量晨/午/傍晚熱環境與人體熱舒適指標（WBGT 簡易估算）；② 以<strong>雙環入滲簡易裝置</strong>（大型去底塑膠桶＋碼表）實測 4 種地表之雨水入滲速率（mm/min）；③ 結合 <code>bot-42</code> 胸徑異速生長式換算校園固碳增量，並以牆面內外溫差推估教室冷氣節能潛力。</li>
+<li><strong>器材與預算（約 NT$ 1,200–2,200）</strong>：紅外線測溫槍、數位溫濕度計（或低成本資料記錄器 2–4 個）、去底水桶與捲尺（測入滲率）、皮尺測樹胸徑、GIS 簡易免費繪圖（QGIS）。</li>
+<li><strong>大臺北對應教授</strong>：<strong>李培芬 教授</strong>（臺大生態演化所，空間 GIS）、<strong>官崇煜 副教授</strong>（臺大森林系，碳匯與環境效益）、<strong>林達德 名譽教授</strong>或臺大森林系環境團隊（請益資料記錄器）。</li>
+<li><strong>一年時程</strong>：Phase 1 劃定校園 4 類代表點位與入滲率預試 → 寒假完成冬季基線與 <code>bot-42</code> 碳匯複核 → <strong>Phase 3（4–6 月升溫＋梅雨季！）</strong>收齊晴天降溫曲線與雨季入滲率 → 暑假完成「麗山海綿降溫校園藍圖」。</li>
+<li><strong>倫理／SRC</strong>：<strong>零化學藥品、零生物倫理風險、100% 校內自主完成</strong>。</li>
+</ul>
+<hr />
+<h2 id="b-h12">四、專冊 B（8 組醫工與環工）總覽速查表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">代號</th>
+<th style="text-align: left;">主題核心</th>
+<th style="text-align: center;">類別</th>
+<th style="text-align: center;">校內完成度</th>
+<th style="text-align: center;">預算 (NT$)</th>
+<th style="text-align: left;">大學儀器借測</th>
+<th style="text-align: center;">首選推薦度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>B1</strong></td>
+<td style="text-align: left;">IMU 震顫模擬手臂＋被動減震</td>
+<td style="text-align: center;">醫工</td>
+<td style="text-align: center;"><strong>95%</strong></td>
+<td style="text-align: center;">1,800–3,000</td>
+<td style="text-align: left;">非必要</td>
+<td style="text-align: center;"><strong>★★★★★</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>B2</strong></td>
+<td style="text-align: left;">天然多醣抑制鏡片蛋白沉積</td>
+<td style="text-align: center;">醫工</td>
+<td style="text-align: center;">85%</td>
+<td style="text-align: center;">2,000–3,500</td>
+<td style="text-align: left;">接觸角儀 1 次</td>
+<td style="text-align: center;">★★★★☆</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>B3</strong></td>
+<td style="text-align: left;">海藻酸鈉—明膠水凝膠緩釋敷料</td>
+<td style="text-align: center;">醫工</td>
+<td style="text-align: center;">85%</td>
+<td style="text-align: center;">1,800–3,000</td>
+<td style="text-align: left;">萬能試驗機 1 次</td>
+<td style="text-align: center;"><strong>★★★★★</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>B4</strong></td>
+<td style="text-align: left;">PPG/GSR 舒壓呼吸 HRV 調節</td>
+<td style="text-align: center;">醫工</td>
+<td style="text-align: center;">90%</td>
+<td style="text-align: center;">1,500–2,500</td>
+<td style="text-align: left;">非必要（需 IRB）</td>
+<td style="text-align: center;">★★★★☆</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>B5</strong></td>
+<td style="text-align: left;">咖啡渣炭—幾丁聚醣攔截微塑膠</td>
+<td style="text-align: center;">環工</td>
+<td style="text-align: center;">85%</td>
+<td style="text-align: center;">2,000–3,500</td>
+<td style="text-align: left;">SEM 1 次</td>
+<td style="text-align: center;"><strong>★★★★★（首推）</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>B6</strong></td>
+<td style="text-align: left;">固定化除油菌晶球循環降解</td>
+<td style="text-align: center;">環工</td>
+<td style="text-align: center;">90%</td>
+<td style="text-align: center;">2,000–3,500</td>
+<td style="text-align: left;">非必要（BSL-1）</td>
+<td style="text-align: center;">★★★★☆</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>B7</strong></td>
+<td style="text-align: left;">無膜連續流咖啡渣炭尿液 MFC</td>
+<td style="text-align: center;">環工</td>
+<td style="text-align: center;">80%</td>
+<td style="text-align: center;">3,000–5,500</td>
+<td style="text-align: left;">COD／SEM 1 次</td>
+<td style="text-align: center;"><strong>★★★★★（傳承王牌）</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>B8</strong></td>
+<td style="text-align: left;">校園綠化降溫、入滲與碳匯工程</td>
+<td style="text-align: center;">環工</td>
+<td style="text-align: center;"><strong>100%</strong></td>
+<td style="text-align: center;">1,200–2,200</td>
+<td style="text-align: left;">非必要</td>
+<td style="text-align: center;"><strong>★★★★★</strong></td>
+</tr>
+</tbody>
+</table>

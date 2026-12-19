@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>麗山高中生物專題題目資料庫</title>
+<meta name="claude:search" content="臺北市立麗山高中生物專題的選題資料庫網頁，給所有生專學生使用。把九份題目企劃整合成分頁瀏覽，含64個題目的可行性評分與分級、八大領域的後續研究方向、歷屆指導教授名單，並可全站搜尋。學生用它找題目、讀企劃、連到歷屆專題網頁與科展資料庫。像一個校內研究選題的入口網站。">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1c2420;--mute:#6b7872;--line:#dfe3df;--pri:#1f4d3f;--pri2:#2d6b58;--gold:#b5892b;--a:#16803c;--b:#b07d10;--c:#c25a1c;--d:#9b2c2c;--shadow:0 1px 3px rgba(28,36,32,.08),0 6px 20px rgba(28,36,32,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#141815;--card:#1c211e;--ink:#e8ece9;--mute:#9aa8a1;--line:#2c3330;--pri:#7fc5a8;--pri2:#9ad6bd;--gold:#d9b05c;--a:#56c97e;--b:#d9b05c;--c:#e08a52;--d:#e57373;--shadow:0 1px 3px rgba(0,0,0,.4)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;font-size:15.5px;line-height:1.75;-webkit-text-size-adjust:100%}
+a{color:var(--pri2)}
+</style>
+</head>
+<body>
+
+<style>
+header.top{background:var(--pri);color:#fff;padding:12px 18px}
+@media (prefers-color-scheme:dark){header.top{background:#15201b}}
+.hwrap{display:flex;align-items:center;gap:14px;max-width:1340px;margin:0 auto}
+.hbottom{max-width:1340px;margin:8px auto 0;padding-left:100px}
+.logo{width:86px;height:auto;flex:0 0 auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+.hmain{flex:1;min-width:0}
+.top .brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.top h1{margin:0;font-size:19px;letter-spacing:.3px}
+.top .sub{font-size:12.5px;opacity:.78}
+.top .links{margin-top:0;display:flex;gap:7px;flex-wrap:wrap}
+.top .links a{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid rgba(255,255,255,.18)}
+.top .links a:hover{background:rgba(255,255,255,.22)}
+.searchwrap{margin-top:9px;position:relative;max-width:460px}
+.searchwrap input{width:100%;padding:8px 12px 8px 32px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;font-size:14px;font-family:inherit}
+.searchwrap input::placeholder{color:rgba(255,255,255,.65)}
+.searchwrap svg{position:absolute;left:9px;top:9px;opacity:.7}
+.ctrls{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.ctrls button{width:31px;height:31px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:7px;cursor:pointer;font-family:inherit;font-size:15px;line-height:1;padding:0}
+.ctrls button:hover{background:rgba(255,255,255,.26)}
+.ctrls .zv{font-size:11.5px;opacity:.85;min-width:38px;text-align:center;font-variant-numeric:tabular-nums}
+.ctrls .sep{width:1px;height:20px;background:rgba(255,255,255,.25);margin:0 3px}
+@media(max-width:700px){.logo{width:50px}.top h1{font-size:16px}.top .sub{font-size:11.5px}.hwrap{gap:9px}.hbottom{padding-left:0}.top .links a{font-size:11.8px;padding:3px 9px}.ctrls{gap:4px}.ctrls .zv,.ctrls .sep{display:none}}
+</style>
+<header class="top">
+ <div class="hwrap">
+  <img class="logo" src="logo.png" alt="麗山高中生物科 LSSH BIO 識別圖案：壁虎、青蛙與蝴蝶">
+  <div class="hmain">
+    <div class="brand"><h1>生物專題　題目資料庫</h1><span class="sub">臺北市立麗山高中　生物科　林獻升老師</span></div>
+  </div>
+  <div class="ctrls">
+    <button id="zout" title="縮小文字" aria-label="縮小文字">−</button>
+    <span class="zv" id="zval">100%</span>
+    <button id="zin" title="放大文字" aria-label="放大文字">＋</button>
+    <span class="sep"></span>
+    <button id="fs" title="全螢幕" aria-label="全螢幕">⛶</button>
+  </div>
+ </div>
+ <div class="hbottom">
+    <div class="links">
+      <a href="https://froglssh.github.io/lssh-bio-research-archive-2026/#overview" target="_blank" rel="noopener">歷屆專題題目網頁</a>
+      <a href="https://drive.google.com/drive/folders/0B5e4KVIrWG40Zno1c2dOWTRIU28?resourcekey=0-jwxapucMIodWijm-TMe0QQ&usp=sharing" target="_blank" rel="noopener">歷屆研究報告（雲端硬碟）</a>
+      <a href="https://padlet.com/linxiansheng2_1/65-1722xkejdqfx75rz" target="_blank" rel="noopener">65屆全國科展分析</a>
+      <a href="https://notebook.google.com/notebook/b2ed1a3a-e260-40f3-9501-b254e9607814/preview" target="_blank" rel="noopener">歷屆科展資料庫</a>
+    </div>
+    <div class="searchwrap">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="全站搜尋：題目、方法、教授、關鍵字…" autocomplete="off">
+    </div>
+ </div>
+</header>
+
+<style>
+.layout{display:flex;align-items:flex-start;gap:0;max-width:1340px;margin:0 auto}
+nav.side{width:238px;flex:0 0 238px;padding:16px 10px 40px;position:sticky;top:0;max-height:100vh;overflow-y:auto;overscroll-behavior:contain}
+nav.side .grp{font-size:11px;letter-spacing:.14em;color:var(--mute);margin:14px 8px 6px;font-weight:700}
+nav.side a{display:block;padding:8px 10px;border-radius:7px;text-decoration:none;color:var(--ink);font-size:13.8px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+nav.side a:hover{background:var(--card)}
+nav.side a.on{background:var(--pri);color:#fff;font-weight:600}
+@media (prefers-color-scheme:dark){nav.side a.on{background:var(--pri);color:#10201a}}
+nav.side a small{display:block;font-size:11.5px;opacity:.65;font-weight:400}
+main{flex:1;min-width:0;padding:20px 24px 70px}
+.mbar{display:none}
+/* 平板 */
+@media(max-width:1060px){
+  nav.side{width:196px;flex:0 0 196px;padding:14px 8px 36px}
+  nav.side a{font-size:13.2px}
+  nav.side a small{font-size:11px}
+  main{padding:18px 16px 60px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+}
+/* 手機 */
+@media(max-width:760px){
+  .layout{display:block}
+  .mbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+  .mbar button{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:14px;cursor:pointer}
+  .mbar #mtitle{font-size:13.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  nav.side{display:none;width:auto;flex:none;position:sticky;top:55px;z-index:29;max-height:calc(100vh - 70px);overflow-y:auto;background:var(--card);border-bottom:1px solid var(--line);padding:8px 10px 16px;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+  nav.side.open{display:block}
+  nav.side a{padding:11px 12px;font-size:14.5px;border-bottom:1px solid var(--line);border-radius:0}
+  nav.side a:last-child{border-bottom:0}
+  nav.side .grp{margin:12px 6px 2px}
+  main{padding:14px 13px 80px}
+  .grid{grid-template-columns:1fr;gap:10px}
+  .card{padding:15px 15px;border-radius:11px}
+  h2.pg{font-size:19px}
+  .stat{gap:14px;justify-content:space-between}
+  .stat b{font-size:21px}
+  .doc{padding:4px 14px 24px;border-radius:11px}
+  .doc h1{font-size:19px}.doc h2{font-size:16px;margin-top:24px}.doc h3{font-size:14.6px}
+  .doc table{font-size:12px}
+  .doc th,.doc td{padding:4px 6px;min-width:62px}
+  .outline div[style*="columns"]{columns:1!important}
+  .chip{min-height:34px;display:inline-flex;align-items:center}
+  .filters{gap:6px}
+  .top .links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .top .links::-webkit-scrollbar{display:none}
+  .top .links a{flex:0 0 auto}
+}
+@media(max-width:430px){.top h1{font-size:15px}.top .sub{font-size:11px}.logo{width:46px}.searchwrap input{font-size:13.5px}}
+/* 回到頂端 */
+#top{position:fixed;right:14px;bottom:16px;z-index:40;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--pri2);font-size:17px;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.16);display:none;align-items:center;justify-content:center;padding:0}
+#top.show{display:flex}
+.swipe{font-size:11.8px;color:var(--mute);margin:10px 0 -4px}
+</style>
+<div class="mbar"><button id="menubtn" aria-expanded="false">☰　目錄</button><span id="mtitle">總覽與使用說明</span></div>
+<div class="layout">
+<nav class="side" id="nav"></nav>
+<main id="main"></main>
+</div>
+<button id="top" title="回到頂端" aria-label="回到頂端">↑</button>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow);margin-bottom:16px}
+h2.pg{font-size:21px;margin:2px 0 4px;color:var(--pri2)}
+.lead{color:var(--mute);font-size:14px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:14px 15px;text-decoration:none;color:var(--ink);display:block;box-shadow:var(--shadow)}
+.tile:hover{border-color:var(--pri2)}
+.tile b{display:block;font-size:15px;color:var(--pri2);margin-bottom:4px}
+.tile span{font-size:12.8px;color:var(--mute);line-height:1.6}
+.stat{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 0}
+.stat div{text-align:center}
+.stat b{display:block;font-size:24px;color:var(--pri2);line-height:1.2}
+.stat span{font-size:11.5px;color:var(--mute)}
+.note{border-left:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent);padding:9px 13px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0}
+</style>
+
+<style>
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 12px;font-size:12.8px;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+@media (prefers-color-scheme:dark){.chip.on{color:#10201a}}
+.tp{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:13px 15px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.tp .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.code{font-weight:700;font-size:13px;letter-spacing:.04em;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.tier{font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 9px;color:#fff}
+.tier.A{background:var(--a)}.tier.B{background:var(--b)}.tier.C{background:var(--c)}.tier.D{background:var(--d)}
+.tp h4{margin:0;font-size:14.6px;line-height:1.5;font-weight:600}
+.tp .meta{font-size:12px;color:var(--mute)}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin-right:4px;color:var(--mute)}
+.legend{font-size:12.5px;color:var(--mute);margin-bottom:8px}
+</style>
+
+<style>
+.doc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 26px 30px;box-shadow:var(--shadow);overflow-x:auto}
+.doc h1{font-size:22px;color:var(--pri2);border-bottom:2px solid var(--pri);padding-bottom:8px}
+.doc h2{font-size:17.5px;color:var(--pri2);margin-top:30px;border-bottom:1px solid var(--line);padding-bottom:5px;scroll-margin-top:12px}
+.doc h3{font-size:15.2px;margin-top:22px;padding-left:9px;border-left:4px solid var(--pri);scroll-margin-top:12px}
+.doc h4{font-size:14px;margin:16px 0 4px}
+.doc table{border-collapse:collapse;width:100%;font-size:12.6px;margin:12px 0;display:block;overflow-x:auto;white-space:normal}
+.doc th,.doc td{border:1px solid var(--line);padding:5px 8px;vertical-align:top;min-width:70px}
+.doc th{background:color-mix(in srgb,var(--pri) 10%,transparent);text-align:left}
+.doc blockquote{border-left:3px solid var(--gold);margin:12px 0;padding:6px 14px;background:color-mix(in srgb,var(--gold) 7%,transparent);border-radius:0 8px 8px 0;font-size:13.8px}
+.doc code{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:12.8px}
+.doc pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font-size:12.4px}
+.doc pre code{border:0;background:none}
+.doc li{margin:3px 0}
+.outline{font-size:12.8px;margin-bottom:14px}
+.outline summary{cursor:pointer;color:var(--pri2);font-weight:600;font-size:13.5px}
+.outline a{display:block;text-decoration:none;color:var(--mute);padding:2px 0}
+.outline a:hover{color:var(--pri2)}
+.outline a.l3{padding-left:16px;font-size:12.3px}
+.hit{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin-bottom:9px;box-shadow:var(--shadow)}
+.hit b{color:var(--pri2);font-size:14px}
+.hit .src{font-size:11.5px;color:var(--mute)}
+.hit p{margin:5px 0 0;font-size:13px;color:var(--ink);opacity:.85}
+mark{background:color-mix(in srgb,var(--gold) 45%,transparent);color:inherit;border-radius:3px}
+footer{max-width:1340px;margin:0 auto;padding:18px 24px 40px;color:var(--mute);font-size:12.3px;border-top:1px solid var(--line)}
+</style>
+
+<footer>
+  資料來源：生物專題題目企劃文件共九份（2026-12-19 版）。各份文件原先是為某一屆撰寫，內文標題仍保留當時的屆別；題目與方法對各屆都適用。評分為評估者判斷，非客觀測量；開題前請回查原始報告與企劃書全文。
+</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+let DOCS=[],TOPICS=[],SEARCH=null,cache={};
+const EXT=[["歷屆專題題目網頁","https://froglssh.github.io/lssh-bio-research-archive-2026/#overview","麗山歷屆專題題目的總覽網頁"],
+["歷屆研究報告","https://drive.google.com/drive/folders/0B5e4KVIrWG40Zno1c2dOWTRIU28?resourcekey=0-jwxapucMIodWijm-TMe0QQ&usp=sharing","Google 雲端硬碟上的歷屆成果報告書"],
+["65屆全國科展分析","https://padlet.com/linxiansheng2_1/65-1722xkejdqfx75rz","第65屆全國科展的作品分析 Padlet"],
+["歷屆科展資料庫","https://notebook.google.com/notebook/b2ed1a3a-e260-40f3-9501-b254e9607814/preview","歷屆科展資料的 NotebookLM 筆記本"]];
+
+const EMB=(typeof window!=='undefined'&&window.__EMB__)||null;
+const J=p=>EMB&&EMB[p]!==undefined?Promise.resolve(JSON.parse(EMB[p])):fetch(p).then(r=>r.json());
+const T=p=>EMB&&EMB[p]!==undefined?Promise.resolve(EMB[p]):fetch(p).then(r=>r.text());
+async function boot(){
+  [DOCS,TOPICS]=await Promise.all([J('data/docs.json'),J('data/topics.json')]);
+  renderNav(); route(); addEventListener('hashchange',route);
+  $('#q').addEventListener('input',e=>{ if(e.target.value.trim()){ if(location.hash!=='#search') history.replaceState(null,'','#search'); doSearch(e.target.value);} });
+}
+function renderNav(){
+  let h='<div class="grp">開始</div>'+
+    '<a href="#overview" data-v="overview">總覽與使用說明<small>先讀這裡</small></a>'+
+    '<a href="#topics" data-v="topics">題目速查<small>64 題＋可行性分級</small></a>'+
+    '<div class="grp">文件</div>';
+  DOCS.forEach(d=>{h+=`<a href="#${d.id}" data-v="${d.id}">${d.title}<small>${d.desc.slice(0,22)}…</small></a>`});
+  h+='<div class="grp">外部資源</div>';
+  EXT.forEach(e=>{h+=`<a href="${e[1]}" target="_blank" rel="noopener">${e[0]} ↗</a>`});
+  $('#nav').innerHTML=h;
+  $('#nav').addEventListener('click',e=>{if(e.target.closest('a')) closeMenu();});
+  const b=$('#menubtn');
+  b.onclick=()=>{const n=$('#nav'),open=!n.classList.contains('open');
+    n.classList.toggle('open',open); b.setAttribute('aria-expanded',open); b.innerHTML=open?'✕　關閉':'☰　目錄';};
+}
+function mark(on,label){
+  document.querySelectorAll('nav.side a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===on));
+  const t=$('#mtitle'); if(t) t.textContent=label||({overview:'總覽與使用說明',topics:'題目速查'}[on])||(DOCS.find(d=>d.id===on)||{}).title||'全站搜尋';
+  closeMenu();
+}
+function closeMenu(){const n=$('#nav'),b=$('#menubtn'); if(n&&n.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.innerHTML='☰　目錄';}}
+function route(){
+  const h=(location.hash||'#overview').slice(1);
+  if(h==='search'){mark('','全站搜尋');return doSearch($('#q').value)}
+  if(h==='topics'){mark('topics');return renderTopics()}
+  if(DOCS.some(d=>d.id===h)){mark(h);return renderDoc(h,'')}
+  const m=h.match(/^([a-z]+)-h\d+$/);
+  if(m&&DOCS.some(d=>d.id===m[1])){mark(m[1]);return renderDoc(m[1],h)}
+  mark('overview'); renderOverview(); window.scrollTo(0,0);
+}
+function renderOverview(){
+  const n=f=>TOPICS.filter(t=>t.tier===f).length;
+  let h=`<h2 class="pg">把九份企劃整合成一個可以翻的資料庫</h2>
+  <p class="lead">這裡收的是生物專題的選題材料，給所有生專學生使用。左邊每一個分頁是一份完整文件，上面的搜尋框可以一次找遍所有內容。</p>
+  <div class="card"><div class="stat">
+    <div><b>${TOPICS.length}</b><span>收錄題目</span></div>
+    <div><b>${n('A')}</b><span>A 級（優先）</span></div>
+    <div><b>${n('B')}</b><span>B 級（可調整）</span></div>
+    <div><b>${n('C')}</b><span>C 級（需縮減）</span></div>
+    <div><b>${n('D')}</b><span>D 級（延後）</span></div>
+    <div><b>${DOCS.length}</b><span>份文件</span></div>
+  </div></div>
+  <div class="note"><b>建議的閱讀順序。</b>先看「題目速查」挑出 3–5 個有興趣的題目，再翻到該題所在的專冊讀完整企劃，最後看「可行性評估與優化版」確認這題的風險與處方。想找歷屆學長姐做過什麼，到「歷屆後續研究建議名單」或右上角的歷屆專題網頁。</div>
+  <h3 style="font-size:15px;margin:22px 0 8px;color:var(--mute)">文件一覽</h3><div class="grid">`;
+  DOCS.forEach(d=>{h+=`<a class="tile" href="#${d.id}"><b>${d.title}</b><span>${d.desc}</span></a>`});
+  h+=`</div><h3 style="font-size:15px;margin:26px 0 8px;color:var(--mute)">外部資源</h3><div class="grid">`;
+  EXT.forEach(e=>{h+=`<a class="tile" href="${e[1]}" target="_blank" rel="noopener"><b>${e[0]} ↗</b><span>${e[2]}</span></a>`});
+  h+=`</div>
+  <div class="card" style="margin-top:20px"><b style="color:var(--pri2)">怎麼判斷一個題目能不能做</b>
+  <p style="font-size:13.8px;margin:8px 0 0">分級是用七個構面加權換算的：校內自主完成度 25%、時程與季節窗口 20%、技能可習得性 15%、成本設備 10%、倫理法規安全 10%、材料與原報告基礎 10%、原創性與競爭力 10%。
+  <b>A（≥80）</b>建議優先開題；<b>B（70–79）</b>調整後可做；<b>C（60–69）</b>要縮減或拆分；<b>D（&lt;60）</b>建議延後或等外部資源。分數是評估者判斷，不是客觀測量，拿來排序優先順序，不是拿來否決一個你真的很想做的題目。</p></div>`;
+  $('#main').innerHTML=h;
+}
+let F={field:'全部',tier:'全部',kw:''};
+function renderTopics(){
+  const fields=['全部',...new Set(TOPICS.map(t=>t.field))];
+  let h=`<h2 class="pg">題目速查</h2><p class="lead">共 ${TOPICS.length} 個題目。點標題可跳到該題所在文件。</p>
+  <div class="filters">`+fields.map(f=>`<button class="chip ${F.field===f?'on':''}" data-f="${f}">${f}</button>`).join('')+`</div>
+  <div class="filters">`+['全部','A','B','C','D','未評分'].map(t=>`<button class="chip ${F.tier===t?'on':''}" data-t="${t}">${t==='全部'?'所有等級':(t==='未評分'?'未評分':t+' 級')}</button>`).join('')+`</div>
+  <div class="filters"><input id="tq" class="chip" style="min-width:220px;cursor:text" placeholder="在題目中找關鍵字…" value="${F.kw.replace(/"/g,'&quot;')}"></div>
+  <p class="legend" id="cnt"></p><div class="grid" id="tgrid"></div>`;
+  $('#main').innerHTML=h;
+  $('#main').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{F.field=b.dataset.f;renderTopics()});
+  $('#main').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{F.tier=b.dataset.t;renderTopics()});
+  const ti=$('#tq'); ti.oninput=()=>{F.kw=ti.value;fill()}; fill();
+  function fill(){
+    const kw=F.kw.trim();
+    const list=TOPICS.filter(t=>(F.field==='全部'||t.field===F.field)
+      &&(F.tier==='全部'||(F.tier==='未評分'?!t.tier:t.tier===F.tier))
+      &&(!kw||(t.title+t.code+t.tags.join('')).toLowerCase().includes(kw.toLowerCase())));
+    $('#cnt').textContent=`顯示 ${list.length} 題`;
+    $('#tgrid').innerHTML=list.map(t=>`<div class="tp"><div class="hd"><span class="code">${t.code}</span>
+      ${t.tier?`<span class="tier ${t.tier}">${t.tier}　${t.score}</span>`:'<span class="meta">未評分</span>'}</div>
+      <h4><a href="#${(t.anchor&&t.anchor[0])||t.doc}" style="text-decoration:none;color:inherit">${t.title}</a></h4>
+      <div class="meta">${t.field}　·　${t.docTitle}</div>
+      <div>${t.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div></div>`).join('');
+    try{addEventListener('claude:export',e=>e.detail.setRows('#tgrid',list.map(t=>({'編號':t.code,'題目':t.title,'領域':t.field,'分數':t.score??'',' 等級':t.tier??'','出處':t.docTitle}))),{once:true})}catch(_){}
+  }
+}
+async function renderDoc(id,anchor){
+  const d=DOCS.find(x=>x.id===id);
+  $('#main').innerHTML=`<h2 class="pg">${d.title}</h2><p class="lead">${d.desc}</p><p style="color:var(--mute)">載入中…</p>`;
+  if(!cache[id]){
+    const [html,out]=await Promise.all([T('docs/'+id+'.html'),J('data/outline_'+id+'.json').catch(()=>[])]);
+    cache[id]={html,out};
+  }
+  const {html,out}=cache[id];
+  const ol=out.length?`<details class="outline card" ${out.length<30?'open':''}><summary>本文件目錄（${out.length} 節）</summary><div style="margin-top:8px;columns:${out.length>24?2:1};column-gap:26px">`
+    +out.map(o=>`<a class="l${o.lv}" href="#${o.id}">${o.t}</a>`).join('')+`</div></details>`:'';
+  $('#main').innerHTML=`<h2 class="pg">${d.title}</h2><p class="lead">${d.desc}</p>${ol}<div class="doc">${html}</div>`;
+  hintTables();
+  if(anchor){const el=document.getElementById(anchor); if(el){el.scrollIntoView();return}}
+  window.scrollTo(0,0);
+}
+function hintTables(){
+  document.querySelectorAll('.doc .swipe').forEach(n=>n.remove());
+  document.querySelectorAll('.doc table').forEach(t=>{
+    if(t.scrollWidth>t.clientWidth+4){
+      const p=document.createElement('p'); p.className='swipe'; p.textContent='← 表格可左右滑動 →';
+      t.parentNode.insertBefore(p,t);
+    }
+  });
+}
+async function doSearch(q){
+  q=(q||'').trim();
+  if(!q){$('#main').innerHTML='<h2 class="pg">全站搜尋</h2><p class="lead">在上方輸入關鍵字，例如：馬陸、BirdNET、氣孔、陳孝行、倫理。</p>';return}
+  if(!SEARCH) SEARCH=await J('data/search.json');
+  const k=q.toLowerCase(), hits=[];
+  SEARCH.forEach(s=>{const hay=(s.h+' '+s.t).toLowerCase(); const i=hay.indexOf(k); if(i>=0) hits.push({s,i,score:(s.h.toLowerCase().includes(k)?0:1)})});
+  hits.sort((a,b)=>a.score-b.score||a.i-b.i);
+  const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  const hl=t=>esc(t).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'ig'),m=>`<mark>${m}</mark>`);
+  $('#main').innerHTML=`<h2 class="pg">搜尋「${esc(q)}」</h2><p class="lead">找到 ${hits.length} 個段落</p>`+
+    (hits.slice(0,80).map(({s,i})=>`<div class="hit"><b>${hl(s.h)}</b> <span class="src">· ${s.docTitle}</span>
+      <p>…${hl(s.t.slice(Math.max(0,i-70),i+230))}…</p>
+      <a href="#${s.doc}" style="font-size:12.5px">開啟這份文件 →</a></div>`).join('')||'<div class="card">沒有找到。試試更短的關鍵字。</div>');
+  window.scrollTo(0,0);
+}
+
+// 放大縮小與全螢幕
+(function(){
+  const steps=[0.8,0.9,1,1.1,1.25,1.4,1.6], el=document.documentElement;
+  let i=2; try{const v=localStorage.getItem('lssh-zoom'); if(v!==null&&steps[+v]) i=+v;}catch(e){}
+  const canZoom = (typeof CSS!=='undefined'&&CSS.supports&&CSS.supports('zoom','1.2'));
+  function apply(){
+    const z=steps[i];
+    if(canZoom) el.style.zoom=z; else document.body.style.fontSize=(15.5*z).toFixed(1)+'px';
+    document.getElementById('zval').textContent=Math.round(z*100)+'%';
+    try{localStorage.setItem('lssh-zoom',i)}catch(e){}
+    if(typeof hintTables==='function') setTimeout(hintTables,60);
+  }
+  document.getElementById('zin').onclick=()=>{if(i<steps.length-1){i++;apply()}};
+  document.getElementById('zout').onclick=()=>{if(i>0){i--;apply()}};
+  addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['=','+','-','0'].includes(e.key)){e.preventDefault();
+    if(e.key==='0'){i=2}else if(e.key==='-'){if(i>0)i--}else{if(i<steps.length-1)i++} apply();}});
+  apply();
+  const fb=document.getElementById('fs');
+  fb.onclick=async()=>{
+    try{
+      if(document.fullscreenElement){await document.exitFullscreen()}
+      else{await el.requestFullscreen()}
+    }catch(err){ fb.title='這個畫面不允許全螢幕，可改用瀏覽器的全螢幕（F11）'; fb.style.opacity=.5; }
+  };
+  addEventListener('fullscreenchange',()=>{const on=!!document.fullscreenElement; fb.textContent=on?'⤡':'⛶'; fb.title=on?'離開全螢幕':'全螢幕';});
+})();
+(function(){
+  const btn=document.getElementById('top');
+  const upd=()=>btn.classList.toggle('show',(window.scrollY||document.documentElement.scrollTop)>380);
+  addEventListener('scroll',upd,{passive:true});
+  btn.onclick=()=>{try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}};
+  let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(typeof hintTables==='function')hintTables()},250)});
+  upd();
+})();
+boot();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

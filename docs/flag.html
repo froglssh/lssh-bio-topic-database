@@ -1,0 +1,256 @@
+<h1>麗山高中第 27 屆旗艦跨域專題企劃書｜生物 × AI 多模態行為聲學資料庫與「多組 AI 對抗擬態演化」模擬系統</h1>
+<blockquote>
+<p><strong>企劃核心</strong>：專為麗山生物科教師團隊「<strong>最想做的跨生物 × AI × 資訊旗艦主題</strong>」量身打造！整合麗山歷屆已累積的 <strong>四大獨家真實生物資產</strong>——① 小白鷺／夜鷺／黑冠麻鷺行為影片、② 大冠鷲鳴叫聲譜、③ 動物園刻板行為錄影、④ 雨傘節 vs 白梅花蛇擬態與人類恐懼實驗——升級為具備 <strong>「自建標準化訓練資料庫 ＋ 多組 AI 模型對抗訓練 ＋ 真實人類/生態交叉驗證」</strong> 的國際科展（TISF / ISEF）等級專案。<br />
+<strong>實作原則</strong>：全數採用 <strong>免費開源程式碼與 Google Colab 免費 GPU</strong>，避開 AI 黑盒子紅線，貼合高中一年期程（每週連續 3 小時＋寒暑假）。</p>
+</blockquote>
+<hr />
+<h2 id="flag-h1">〇、原報告核對更正（2026-12-19）</h2>
+<p>詳見《可行性評估與優化版_第27屆生專題》。與本企劃書相關的更正：</p>
+<ol>
+<li><strong>旗艦一</strong>：19 屆 GAN 僅能生成數字，研究自述受科技限制無法完成；模型蛇為珊瑚蛇，實驗為野鳥（八哥/喜鵲）捕食假蛇圖，鳥對任何對比皆未攻擊。本案不承接 GAN，改為 <strong>F1-Lite</strong>（顯著性＋色差量化＋人類 2AFC；DEAP/LPIPS/FGSM 列選配）。21 屆 soc-06 問卷僅 n=17 且有呈現順序效應，2AFC 須隨機排序、n≥30。</li>
+<li><strong>旗艦二</strong>：小白鷺/夜鷺影片存在（大湖公園），但無標註影格庫；<strong>黑冠麻鷺在 25 屆報告僅為文獻引用，無自有影片</strong>，建議縮為小白鷺＋夜鷺、四種行為。zoo-49 屬 25 屆，巢數 80。</li>
+<li><strong>旗艦三</strong>：24 屆大冠鷲音檔取自網路，非校內錄音庫；BirdNET v2.4 已含 6,522 類，不需自訓，改做閾值校準與噪音遮蔽（併入 C1）。刻板行為（soc-07）24 屆原資料為 8×10 分鐘肉眼觀察，新拍須動物園許可。</li>
+</ol>
+<h2 id="flag-h2">一、麗山獨家「生物多模態資產」盤點與三大旗艦子題架構</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">旗艦子題</th>
+<th style="text-align: left;">承襲麗山歷屆獨家資產</th>
+<th style="text-align: left;">升級後之「AI 核心問題」</th>
+<th style="text-align: center;">適合組數</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>旗艦一（最推薦首發）<br>多組 AI 對抗演化模擬「蛇類擬態真實性極限值」</strong></td>
+<td style="text-align: left;"><code>zoo-27</code>（19屆：GAN 擬態生物辨別——原報告 GAN 僅能生成數字、未完成；實驗為野鳥捕食假蛇圖）<br><code>zoo-44</code>（24屆：模擬毒蛇花紋）<br><code>soc-06</code>（21屆：人類對毒蛇體色恐懼）</td>
+<td style="text-align: left;"><strong>不完美擬態到底要「多像」才能騙過天敵與人類？</strong> 建立多組「生成器（擬態蛇）vs 判別器（模擬不同視覺系統之天敵 CNN）」對抗演化實驗，找出欺敵成功臨界值並與人類 1 秒辨識實驗對比。</td>
+<td style="text-align: center;"><strong>1 組（TISF/ISEF 旗艦）</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>旗艦二（現成學生組直接啟動）<br>麗山鷺科水鳥行為訓練資料庫 × 自動化行為圖鑑</strong></td>
+<td style="text-align: left;"><code>zoo-41</code>（24屆小白鷺與夜鷺陸上行為圖鑑）<br><code>zoo-38</code>（23屆釣客餵食影響）<br><code>zoo-49</code>（26屆 EVAM 隨機森林，2026 雙舞台）</td>
+<td style="text-align: left;">將學生手上已收集的<strong>小白鷺、夜鷺與校園黑冠麻鷺</strong>行為影片建立標準標註資料庫（<code>LSSH-Ardeidae</code>），訓練 <strong>YOLOv8 + ByteTrack + DeepEthogram</strong> 自動辨識「覓食／警戒／理羽／踱步／飛行」，量化人類干擾前後之行為預算變化。</td>
+<td style="text-align: center;"><strong>1 組（現有水鳥組升級）</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>旗艦三（校園聲景＋動物園福祉）<br>大冠鷲／黑冠麻鷺客製聲學模型 ＋ 刻板行為訓練庫</strong></td>
+<td style="text-align: left;"><code>zoo-40</code>（24屆大冠鷲鳴叫聲譜）<br><code>soc-07</code>（24屆北市科展佳作：黑熊/小熊貓刻板行為）</td>
+<td style="text-align: left;">建立麗山專屬「<strong>鳥類鳴叫聲學資料庫</strong>（大冠鷲/黑冠麻鷺/夜鷺）」微調 <strong>BirdNET / Perch v2</strong>，並以 <strong>YOLO-Pose + 時間序列週期性</strong> 擴充「<strong>動物園刻板行為影片資料庫</strong>」，實現低人工成本自動化監測。</td>
+<td style="text-align: center;"><strong>1–2 組（可分拆聲學／福祉）</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>為什麼這個架構容易拿 TISF／ISEF 大獎？</strong><br />
+它同時滿足 <strong>① 獨家在地資料護城河</strong>（別人網路下載不到的金面山鷺鳥、大冠鷲與動物園影片）、<strong>② 原創演算法與實驗設計</strong>（多族群 AI 對抗演化不是單純呼叫 API）、<strong>③ 生物學真驗證</strong>（AI 結論回頭與人類視覺實驗及真實 Ethogram 交叉比對）。</p>
+</blockquote>
+<hr />
+<h2 id="flag-h3">二、旗艦一｜多組 AI 對抗演化模擬「蛇類擬態真實性極限值」（核心設計）</h2>
+<h3 id="flag-h4">1. 建議研究題目（中英文）</h3>
+<ul>
+<li><strong>中文</strong>：在 AI 世界模擬貝氏擬態演化：多族群對抗神經網路探討臺灣蛇類環紋「不完美擬態」之欺敵臨界值與人類視覺誤差對比  </li>
+<li><strong>英文</strong>：<em>Simulating Batesian Mimicry Evolution in Silico: Multi-Agent Adversarial Neural Networks Reveal Imperfect Mimicry Thresholds in Taiwanese Snakes Compared to Human Vision</em></li>
+<li><strong>對應 ISEF 學門</strong>：<code>CBIO</code>（計算生物）／<code>ANIM</code>（動物學）／<code>BEHA</code>（行為科學）｜<strong>SDG 15</strong>（降低無毒蛇誤殺與保育教育）。</li>
+</ul>
+<h3 id="flag-h5">2. 2020–2026 關鍵文獻與方法依據</h3>
+<ol>
+<li><strong>深度神經網路量化蛇類不完美擬態</strong>：歐洲研究團隊以卷積神經網路（CNN）特徵空間量化西古北界蛇類群聚之視覺相似度，實證自然界廣泛存在「不完美貝氏擬態」。(<a href="#">HAL Science</a>)</li>
+<li><strong>無監督機器學習與感知連續體</strong>：透過電腦視覺與感知距離映射熊蜂／蝴蝶色彩連續體，解釋為何天敵視覺泛化讓「不完美擬態」得以穩定存續。(<a href="#">NIH/PMC</a>)</li>
+<li><strong>保護色／花紋演化機器（The Camouflage Machine）</strong>：以 Python＋殘差網路作為「模擬天敵」，搭配遺傳演算法演化獵物花紋對抗天敵偵測。(<a href="#">Oxford Academic</a>)</li>
+<li><strong>演化式對抗網路（E-GANs）與 LPIPS 感知距離</strong>：將「生成器族群」引入突變與選擇壓力（避免傳統 GAN 模式崩潰），並以 <strong>LPIPS</strong> 量化擬態者與毒蛇在深層視覺特徵空間的真實距離。(<a href="#">arXiv</a>、<a href="#">bioRxiv</a>)</li>
+</ol>
+<h3 id="flag-h6">3. 核心實驗架構：「雙層對抗演化 × 三維視覺驗證」</h3>
+<p><code>text
+[現實世界真實素材]：雨傘節（有毒模型）vs 白梅花蛇／紅斑蛇（無毒擬態）＋ 金面山落葉背景
+          │
+          ▼  (階段一：參數化花紋生成器 / 輕量 GAN / 遺傳演算法 DEAP)
+[AI 蛇花紋演化族群]：控制「環紋寬度比、黑白對比度、邊緣模糊度、顏色偏移、斑紋對稱性」
+          │
+          ├──► 天敵 A（鳥類四色/高解析 CNN）：ResNet-18（保留高解析銳利邊緣＋高色度權重）
+          ├──► 天敵 B（哺乳類二色/低對比 CNN）：去紅通道降解析模擬犬貓／猛禽遠距視覺
+          ├──► 天敵 C（快速閃避「寬鬆泛化天敵」）：加入高隨機背景噪音與角度裁切訓練
+          │
+          ▼  (對抗適應度：騙過天敵被誤判為「毒蛇」機率 ↑ − 生成花紋生理成本 ↓)
+[階段二：找出「不完美擬態欺敵臨界值」與「對抗擾動最小改變量（FGSM/PGD 概念）」]
+          │
+          ▼  (階段三：真實人類視覺驗證 — PsychoPy「0.5 秒毒蛇快篩」2AFC 實驗, n=30 同學)
+[終極科學發現]：比較「AI 天敵 A/B/C 的欺敵臨界值」vs「人類判別錯誤率與恐懼評分」</code></p>
+<h3 id="flag-h7">4. 可直接跑在 Google Colab 的最小可行程式碼骨架（MVP）</h3>
+<blockquote>
+<p><strong>實作技巧</strong>：高中生先用「<strong>參數化環紋生成器＋DEAP 遺傳演算法</strong>」取代難以收斂的大型 GAN，<strong>100% 可重現、超好解釋每個基因參數</strong>，最後再加一組「<strong>對抗攻擊 FGSM 擾動</strong>」或「輕量 DCGAN」對比即可震撼評審！</p>
+</blockquote>
+<p>```python</p>
+<h1>1. 參數化生成擬態蛇環紋 (方便直接對應生物學特徵！)</h1>
+<h1>基因向量 g = [環紋頻率 f, 黑白佔比 r, 對比度 c, 邊緣模糊 s, 色相偏移 h]</h1>
+<p>import numpy as np, cv2, torch, lpips</p>
+<p>def render_snake_band(g, size=128):
+    f, r, c, s, h = g
+    x = np.linspace(0, 2<em>np.pi</em>f, size)
+    stripe = (np.sin(x) &gt; (1 - 2<em>r)).astype(np.float32)  # 黑白環紋
+    img = np.tile(stripe[None, :], (size, 1))
+    if s &gt; 0:
+        k = int(s)</em>2 + 1
+        img = cv2.GaussianBlur(img, (k, k), 0)
+    rgb = np.stack([img<em>c, img</em>c<em>h, img</em>c*h], axis=-1)   # 模擬白→黃褐偏移
+    return np.clip(rgb, 0, 1)</p>
+<h1>2. 用 LPIPS 計算「與真實雨傘節在神經網路特徵空間之感知距離」</h1>
+<p>loss_fn = lpips.LPIPS(net='alex')  # 免費開源感知距離模型</p>
+<h1>d_mimic = loss_fn(tensor_generated, tensor_bungarus_multicinctus)</h1>
+<h1>3. 適應度函數 (天敵判定為有毒的機率越高越好，並加上「花紋生成能量成本」懲罰)</h1>
+<h1>fitness = w_pred * P_predator_thinks_venomous(img) - w_cost * pigment_cost(g)</h1>
+<p>```</p>
+<ul>
+<li><strong>推薦開源工具</strong>：<code>PyTorch</code>、<code>lpips</code>、<code>deap</code>（遺傳演算法）、<code>art</code>（IBM Adversarial Robustness Toolbox，實作 FGSM/PGD 最小欺敵擾動）、<code>PsychoPy</code>（人類 0.5 秒辨識驗證）。</li>
+<li><strong>預計預算</strong>：<strong>NT$ 0–500</strong>（完全免費 Google Colab GPU＋校內電腦教室）。</li>
+<li><strong>倫理／SRC</strong>：<strong>零活體毒蛇接觸</strong>；人類 0.5 秒視覺搜尋實驗須簽署同意書與匿名化。</li>
+</ul>
+<hr />
+<h2 id="flag-h8">三、旗艦二｜麗山鷺科水鳥行為訓練資料庫 × 自動化行為圖鑑（現有水鳥組直接啟動）</h2>
+<h3 id="flag-h9">1. 建議研究題目（中英文）</h3>
+<ul>
+<li><strong>中文</strong>：建構麗山都市鷺科水鳥行為影像資料庫（<code>LSSH-Ardeidae</code>）：結合 YOLOv8-ByteTrack 與動作辨識模型量化小白鷺、夜鷺與黑冠麻鷺之行為預算與人類干擾反應  </li>
+<li><strong>英文</strong>：<em>Building the LSSH-Ardeidae Behavioral Dataset: Automated Detection and Ethogram Quantification of Egrets and Herons Under Urban Human Disturbance</em></li>
+<li><strong>承襲基礎</strong>：<code>zoo-41</code>（24屆小白鷺與夜鷺陸上行為圖鑑）、<code>zoo-38</code>（23屆釣客餵食影響）、<code>zoo-49</code>（25屆鷺鳥築巢 EVAM 隨機森林，80 巢，經老師確認）。</li>
+<li><strong>對應 ISEF 學門</strong>：<code>CBIO</code>（計算生物）／<code>ANIM</code>（動物學）｜<strong>SDG 11, 15</strong>。</li>
+</ul>
+<h3 id="flag-h10">2. 2022–2026 最新資料集與開源管線（可直接參考／對標）</h3>
+<ol>
+<li><strong>Visual WetlandBirds Dataset（GitHub / Zenodo）</strong>：專為濕地水鳥（含鷺科）設計的時空影片資料集，提供 <code>.csv</code> 格式「邊界框＋物種 ID＋行為 ID」標準標註架構，非常適合麗山同學直接照抄資料結構！(<a href="#">GitHub</a>、<a href="#">Zenodo</a>)</li>
+<li><strong>DeepEthogram（eLife 開源軟體）</strong>：專將原始動物行為影片轉換為研究者自訂行為圖鑑（Ethogram）的監督式卷積網路工具。(<a href="#">eLife</a>、<a href="#">Harvard</a>)</li>
+<li><strong>YOLOv8 + ByteTrack 濕地水鳥連續追蹤</strong>：結合偵測與多目標追蹤，在鳥群短暫遮擋與起飛轉換時仍保留個體軌跡。(<a href="#">MDPI</a>、<a href="#">NIH/PMC</a>)</li>
+</ol>
+<h3 id="flag-h11">3. 資料庫建置規範（直接沿用學生已拍影片！）</h3>
+<ul>
+<li><strong>建議先收斂為 3 種麗山最強鳥種</strong>：小白鷺（<em>Egretta garzetta</em>）、夜鷺（<em>Nycticorax nycticorax</em>）、黑冠麻鷺（<em>Gorsachius melanolophus</em>）。</li>
+<li><strong>建議 6 大標準行為類別（Ethogram，直接繼承 <code>zoo-41</code>）</strong>：
+  <code>0: 靜止/縮頸休息 (Rest)</code>、<code>1: 緩步覓食/掃視 (Foraging)</code>、<code>2: 快速啄食 (Pecking/Strike)</code>、<code>3: 理羽/振翅 (Preening)</code>、<code>4: 警戒/抬頭 (Vigilant)</code>、<code>5: 步行移動/起飛 (Locomotion)</code>。</li>
+<li><strong>最小可用資料集目標</strong>：每行為類別至少標註 <strong>150–250 張關鍵影格</strong>（總計約 1,000–1,500 張，用免費 <strong>Roboflow</strong> 或 <strong>CVAT</strong> 團隊分工 2 週即可標完！），切分 <code>train 70% / val 15% / test 15%</code>（<strong>依「拍攝日期/影片」切分，絕不可把同一段影片相鄰幀同時放進訓練集與測試集，避免資料洩漏！</strong>）。</li>
+<li><strong>雙階段訓練流程</strong>：
+  1. <strong>第一階段（偵測＋追蹤）</strong>：在 Google Colab 訓練 <code>YOLOv8n/s</code> 同時輸出「鳥種＋當下姿勢行為框」，接上 <strong>ByteTrack</strong> 統計每隻個體的「行為時間預算百分比」與「行為轉移矩陣」。
+  2. <strong>第二階段（生物學驗證）</strong>：對照「有人經過/釣客靠近 &lt; 5 m」vs「無人安靜時段 &gt; 15 m」，檢驗警戒比例與覓食中斷頻率是否顯著差異（並附 <strong>混淆矩陣＋人工盲測 Cohen's Kappa</strong>，誠實報告「縮頸休息 vs 警戒」最易混淆原因）。</li>
+</ul>
+<hr />
+<h2 id="flag-h12">四、旗艦三｜大冠鷲與黑冠麻鷺客製聲學模型 ＋ 動物園刻板行為訓練庫</h2>
+<h3 id="flag-h13">子題 3A｜麗山校園與金面山「大冠鷲／黑冠麻鷺／夜鷺」客製化生物聲學資料庫與分類器</h3>
+<ul>
+<li><strong>承襲基礎</strong>：<code>zoo-40</code>（24屆大冠鷲鳴叫聲譜）。</li>
+<li><strong>2023–2026 兩大開源訓練神器（比從頭寫 CNN 準 10 倍！）</strong>：
+  1. <strong>BirdNET-Analyzer（內建 <code>train.py</code> 客製分類器）</strong>：直接利用全球鳥類預訓練 Embeddings，只要準備乾淨資料夾結構＋背景噪音，就能訓練麗山專屬猛禽／鷺科叫聲分類器！
+     <code>text
+     lssh_audio_dataset/
+     ├── Spilornis_cheela_大冠鷲/          # 每類收集 30–80 段 3 秒清晰音檔 (.wav)
+     ├── Gorsachius_melanolophus_黑冠麻鷺/
+     ├── Nycticorax_nycticorax_夜鷺/
+     └── Background_環境噪音與風雨聲/       # 務必放入交通、人聲、風雨與蟲鳴！</code>
+     指令一行即跑：<code>python train.py --data_path lssh_audio_dataset --output_path model_out</code>（<a href="#">GitHub: birdnet-team/BirdNET-Analyzer</a>）。
+  2. <strong>Google Perch v2（<code>google-research/perch</code>）敏捷學習（Agile Modeling）</strong>：專為少樣本區域物種設計，先透過 <code>embed_audio.ipynb</code> 轉出 1536 維嵌入向量，再用 <code>agile_modeling.ipynb</code> 只需少數正樣本即可快速建出高準度分類器！(<a href="#">GitHub: google-research/perch</a>)</li>
+<li><em>進階挑戰</em>：想比對不同深度架構者，可對比 <strong>BirdNET vs Google Perch v2 vs Hugging Face AST（<code>MIT/ast-finetuned-audioset-10-10-0.485</code>）</strong> 在「<strong>高交通噪音 vs 林內安靜</strong>」兩種聲景下之 F1-score 衰減差異！</li>
+</ul>
+<h3 id="flag-h14">子題 3B｜動物園刻板行為影片訓練資料庫 × 「YOLO-Pose ＋ 週期性」自動化偵測</h3>
+<ul>
+<li><strong>承襲基礎</strong>：<code>soc-07</code>（24屆北市科展佳作：亞洲黑熊踱步 49%/站立 44%、小熊貓翻滾 42%/搔抓 34%）。</li>
+<li><strong>2022–2026 前沿架構對標</strong>：</li>
+<li>參考國際 <strong>PolarBearVidID</strong> 與 <strong>Meerkat Behaviour Recognition Dataset</strong>（動物園固定機位 CVAT 標註法），將刻板行為拆為兩類：① <strong>大位移刻板（來回踱步）</strong> → 用 <code>YOLOv8 + OC-SORT/ByteTrack</code> 抽質心軌跡；② <strong>小位移刻板（原地晃頭/站立/搔抓）</strong> → 用 <strong>DeepLabCut SuperAnimal</strong> 或 <strong>YOLO-Pose</strong> 抽身體關鍵點角度！(<a href="#">ResearchGate 2026</a>、<a href="#">MDPI</a>)</li>
+<li><strong>突破性指標</strong>：計算軌跡的 <strong>時間週期性（FFT 主頻／自相關函數峰值）</strong>，用來客觀區分「正常主動探索走動」vs「機械化重複刻板踱步」，並與人工雙盲 Ethogram 計算 <strong>Cohen's Kappa 一致性</strong>。</li>
+</ul>
+<hr />
+<h2 id="flag-h15">五、一年期程（每週 3 小時＋寒暑假）與大臺北在職教授對接</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">階段</th>
+<th style="text-align: left;">旗艦一（AI 對抗擬態演化）</th>
+<th style="text-align: left;">旗艦二（水鳥資料庫＋行為辨識）</th>
+<th style="text-align: left;">旗艦三（大冠鷲聲學＋動物園刻板）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Phase 1（9–12 月）</strong></td>
+<td style="text-align: left;">蒐集雨傘節/白梅花蛇/背景照片、完成參數化生成器＋ResNet 天敵 baseline</td>
+<td style="text-align: left;">整合既有小白鷺/夜鷺影片＋補拍黑冠麻鷺，制定 6 類 Ethogram 並標完 500 張</td>
+<td style="text-align: left;">整理 <code>zoo-40</code> 音檔＋校園錄大冠鷲；向動物園確認非侵入拍攝與整理 <code>soc-07</code> 影片</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 2（寒假）</strong></td>
+<td style="text-align: left;">在 Colab 跑通 <strong>DEAP 遺傳演化 × 天敵 A/B</strong> MVP＋LPIPS 距離曲線</td>
+<td style="text-align: left;">標滿 1,200 張並依影片日期切分，跑通 <strong>YOLOv8 + ByteTrack</strong> 第一版訓練</td>
+<td style="text-align: left;">跑通 <strong>BirdNET <code>train.py</code></strong> 與 <strong>Perch v2</strong> 比較；跑通刻板軌跡 FFT 週期性 MVP</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 3（2–6 月）</strong></td>
+<td style="text-align: left;">加入 FGSM/PGD 最小欺敵擾動＋完成 <strong>30 位同學 PsychoPy 0.5 秒辨識驗證</strong>（需同意書）</td>
+<td style="text-align: left;">補拍春夏季人為干擾對照組、產出混淆矩陣與 Kappa 一致性、分析行為預算差異</td>
+<td style="text-align: left;">錄製春夏季鳴叫高峰對照噪音遮蔽、完成 200 段人工覆核與最佳閾值校準</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Phase 4（暑假）</strong></td>
+<td style="text-align: left;">彙整「AI 天敵 vs 人類視覺」欺敵極限曲線，完成 <strong>TISF／ISEF 說明書初稿</strong></td>
+<td style="text-align: left;">部署簡易互動 Demo，整理為開源教育資料集 <code>LSSH-Ardeidae v1.0</code></td>
+<td style="text-align: left;">完成三模型效能基準表與動物園福祉/生態廊道政策建議</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flag-h16">大臺北在職對應教授與合作單位（2026-12 查核在職）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">主題模組</th>
+<th style="text-align: left;">推薦教授／單位</th>
+<th style="text-align: left;">服務單位與專長</th>
+<th style="text-align: left;">可請益重點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>蛇類擬態演化 × AI</strong></td>
+<td style="text-align: left;"><strong>林思民 教授</strong></td>
+<td style="text-align: left;">臺師大生科系（麗山長期合作）</td>
+<td style="text-align: left;">臺灣蛇類擬態配對、天敵視覺假說、演化成本設定</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>視覺神經 × 人類測試</strong></td>
+<td style="text-align: left;"><strong>葉素玲 教授</strong> / <strong>陳建中 教授</strong><br><strong>簡郁芩 副教授</strong></td>
+<td style="text-align: left;">臺大心理系（注意力與視覺錯覺）<br>臺師大心輔系（<strong>麗山名冊</strong>，眼動）</td>
+<td style="text-align: left;">0.5 秒 2AFC 視覺搜尋實驗設計與等亮度校正</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>電腦視覺 × 動物追蹤</strong></td>
+<td style="text-align: left;"><strong>廖弘源 特聘研究員</strong><br><strong>陳祝嵩 教授</strong> / <strong>徐宏民 教授</strong></td>
+<td style="text-align: left;">中研院資訊所（YOLO／動物行為分析）<br>臺大資工系（姿態追蹤／電腦視覺）</td>
+<td style="text-align: left;">對抗攻擊評估、資料洩漏防呆與追蹤誤差量化</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>水鳥／農業 AI 辨識</strong></td>
+<td style="text-align: left;"><strong>郭彥甫 特聘教授</strong></td>
+<td style="text-align: left;">臺大生機系（機器視覺 Toolmen Lab）</td>
+<td style="text-align: left;">小樣本 YOLOv8 訓練技巧與鳥類行為分類</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>生物聲學與聲景</strong></td>
+<td style="text-align: left;"><strong>林子皓 副研究員</strong><br><strong>吳忠信 教授</strong></td>
+<td style="text-align: left;">中研院生多中心（生態聲學與資訊）<br>臺師大生科系（聽覺行為生理）</td>
+<td style="text-align: left;">BirdNET/Perch 閾值校準與都市噪音遮蔽分析</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>圈養動物福祉場域</strong></td>
+<td style="text-align: left;"><strong>臺北市立動物園保育研究中心</strong></td>
+<td style="text-align: left;">臺北市文山區</td>
+<td style="text-align: left;">刻板行為 Ethogram 核對與合法錄影申請</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="flag-h17">六、開源程式碼資源與 2020–2026 關鍵文獻入口清單</h2>
+<ol>
+<li><strong>BirdNET-Analyzer（客製鳥鳴分類）</strong>：<code>github.com/birdnet-team/BirdNET-Analyzer</code>（<a href="#">連結</a>）</li>
+<li><strong>Google Perch v2（少樣本敏捷聲學訓練）</strong>：<code>github.com/google-research/perch</code>（<a href="#">連結</a>）</li>
+<li><strong>AST / PaSST（Audio Spectrogram Transformer）</strong>：<code>github.com/YuanGongND/ast</code>、<code>github.com/kkoutini/PaSST</code>（<a href="#">AST Colab</a>）</li>
+<li><strong>Visual WetlandBirds Dataset（水鳥行為資料結構範例）</strong>：GitHub（<a href="#">連結</a>）｜Zenodo（<a href="#">連結</a>）</li>
+<li><strong>DeepEthogram（自動行為圖鑑）</strong>：<em>eLife</em>（<a href="#">連結</a>）</li>
+<li><strong>SuperAnimal（跨物種動物姿態模型）</strong>：Ye et al. (2024), <em>Nature Communications</em>（<a href="#">DeepLabCut</a>）</li>
+<li><strong>Adversarial Robustness Toolbox / LPIPS / DEAP</strong>：Python 開源套件（<code>pip install lpips deap adversarial-robustness-toolbox ultralytics</code>），完全支援免費 Google Colab。</li>
+<li><strong>蛇類與動物擬態 AI 演化學代表文獻</strong>：<a href="#">HAL Science 蛇類不完美擬態</a>、<a href="#">The Camouflage Machine (Oxford)</a>、<a href="#">Evolutionary GANs (arXiv)</a>。</li>
+</ol>

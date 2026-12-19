@@ -1,0 +1,237 @@
+<h1>麗山高中第 27 屆生物專題題目專冊 C｜AI 資訊、數據分析與生物學自動化研究（8 組）</h1>
+<blockquote>
+<p><strong>專冊定位</strong>：本冊專攻 <strong>AI 輔助生物數據分析、電腦視覺、生物聲學、物聯網自動化與可解釋生態資訊</strong>，回應當代生命科學最熱門的數位轉型趨勢。<br />
+<strong>避雷鐵律（ISEF CBIO 召集教授曾宇鳳提醒）</strong>：本冊每一組題目都強制規定「<strong>拒絕黑盒子！必須有人工盲測黃金標準（Ground Truth）、誤差分析（RMSE / Kappa / 混淆矩陣）與生物學意義解讀</strong>」。<br />
+<strong>實作原則</strong>：全數使用 <strong>免費開源工具</strong>（Google Colab 免費 GPU、BirdNET、YOLOv8-nano、DeepLabCut/SuperAnimal、MediaPipe、Arduino/ESP32-CAM），單組硬體預算僅 <strong>NT$ 0–2,800</strong>，非常適合麗山一年期程（每週 3 小時＋寒暑假）完全自主完成！</p>
+</blockquote>
+<hr />
+<h2 id="c-h1">一、AI × 生物學科展評審「三不三要」守則</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">常見黑盒子雷區（❌ 不得這樣寫）</th>
+<th style="text-align: left;"><strong>高分可解釋架構（✅ 本冊標準）</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">只寫「我用 YOLO/CNN 訓練出 96% 準確率！」</td>
+<td style="text-align: left;">說明<strong>哪類生物／光影／遮擋情境會誤判</strong>，並比對「不同信心閾值」對偽陽性與偽陰性的影響</td>
+</tr>
+<tr>
+<td style="text-align: left;">沒做人工對照，完全相信 AI 輸出</td>
+<td style="text-align: left;">建立<strong>雙盲人工標註黃金標準</strong>，計算一致性（Cohen's Kappa）、誤差像素或百分比偏差</td>
+</tr>
+<tr>
+<td style="text-align: left;">只會呼叫 API 跑完收工，沒有生物學發現</td>
+<td style="text-align: left;">AI 只是「加速量測的顯微鏡」，重點必須回到<strong>噪音如何改變鳥鳴、熱島如何改變氣孔、人潮如何改變刻板行為</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="c-h2">二、生物聲學與電腦視覺自動量測組（C1–C4）</h2>
+<h3 id="c-h3">C1｜開源生物聲學（BirdNET）自動化監測金面山生態廊道鳥鳴與噪音干擾</h3>
+<ul>
+<li>
+<p><strong>承襲基礎</strong>：<code>zoo-40</code>（大冠鷲鳴叫聲譜）、<code>zoo-52</code>（金瑞治水園區蝙蝠）、<code>zoo-09</code>（壁虎鳴叫）。</p>
+<blockquote>
+<p>⚠️ <strong>原報告核對更正（2026-12-19）</strong>：zoo-40 音檔取自網路，非校內自錄；BirdNET v2.4 已含 6,522 類，建議不自訓，改做閾值校準與噪音遮蔽，並自行錄音。</p>
+</blockquote>
+</li>
+<li>
+<p><strong>建議題目</strong>：運用 BirdNET 深度學習聲學模型結合校準閾值自動化分析金面山—麗山廊道鳥類鳴叫節律與都市交通噪音遮蔽效應<br />
+<em>(Automated Acoustic Monitoring of Urban-to-Forest Bird Choruses Using BirdNET: Confidence Threshold Calibration and Traffic Noise Masking)</em></p>
+</li>
+<li><strong>對應學門與 SDGs</strong>：<code>ANIM</code> / <code>CBIO</code>｜<strong>SDG 15</strong>（生物多樣性監測）、<strong>SDG 11</strong>（都市噪音）。</li>
+<li><strong>2020–2026 研究依據</strong>：最新都市聲學研究（2022–2025）指出，<strong>BirdNET</strong> 可自動辨識大量鳥類與兩棲鳴叫，但在高交通噪音都市區易產生偽陽性；因此<strong>依現場環境校準「信心分數閾值（Confidence Threshold）」</strong>並搭配人工聆聽覆核是關鍵方法學。(<a href="#">ResearchGate</a>)</li>
+<li><strong>高中實驗設計</strong>：於「學校鄰環山路吵雜區」、「校園生態池中度區」與「金面山林內安靜區」各架設低成本數位錄音筆，連續錄製 10 個晴天之黎明（5:00–7:00）與黃昏（16:30–18:30）音檔；① 以 BirdNET 免費批次分析輸出各物種出現次數；② <strong>隨機抽 200 段人工覆核</strong>，找出精確率與召回率最佳的信心閾值；③ 分析交通低頻噪音（&lt; 1.5 kHz）分貝是否迫使都市鳥類提高鳴叫最低頻率。</li>
+<li><strong>器材與預算（約 NT$ 1,500–2,500）</strong>：防水袋＋數位錄音筆（2–3 支，或舊手機接行動電源）、防風毛套、BirdNET GUI/Python（免費）、Audacity 免費聲譜軟體。</li>
+<li><strong>大臺北對應教授</strong>：<strong>林子皓 副研究員</strong>（中研院生多中心，海洋/生態聲景與資訊實驗室，<a href="https://biodiv.tw/pi/lin-tzu-hao">biodiv.tw/pi/lin-tzu-hao</a>）、<strong>吳忠信 教授</strong>（臺師大生科系，聽覺與聲學行為）。</li>
+<li><strong>一年時程</strong>：Phase 1 架設試錄並完成 Audacity/BirdNET 安裝 → 寒假完成 3 天冬季音檔閾值校準 MVP → <strong>Phase 3（3–6 月繁殖鳴唱旺季！）</strong>比較冬季 vs 春季與平日 vs 假日交通噪音差異 → 暑假繪製聲景熱圖與物種節律鐘。</li>
+<li><strong>倫理／SRC</strong>：<strong>全非侵入被動錄音，零動物幹擾</strong>（若錄到人聲對話須依規定刪除不保留，保護隱私）。</li>
+</ul>
+<h3 id="c-h4">C2｜手機顯微影像 × YOLOv8-nano 植物氣孔自動計數與開度量化系統</h3>
+<ul>
+<li><strong>承襲基礎</strong>：<code>bot-20</code>（校園氣孔）、<code>bot-11</code>（颱風草氣孔）、<code>inv-01</code>（手機顯微轉接管）。</li>
+<li><strong>建議題目</strong>：結合對比度強化前處理（CLAHE）與輕量級 YOLOv8-nano 模型自動偵測植物氣孔密度及開閉狀態之誤差評估與乾旱應用<br />
+<em>(Automated Stomatal Density and Aperture Classification via CLAHE Preprocessing and Lightweight YOLOv8-nano: Benchmarking Against Manual Microscopy)</em></li>
+<li><strong>對應學門與 SDGs</strong>：<code>PLNT</code> / <code>CBIO</code>｜<strong>SDG 2 / 13</strong>（精準農業與抗旱篩選）。</li>
+<li><strong>2020–2026 研究依據</strong>：2022–2026 年多篇研究（如 <em>LabelStoma</em>、<em>StomaYOLO</em>、<em>YOLOv8 水稻缺水氣孔分類</em>）皆證明結合 <strong>CLAHE 亮度強化</strong>與輕量 YOLO 模型可高通量分辨開閉氣孔，大幅省去人工數氣孔的耗時與主觀誤差。(<a href="#">OUP</a>、<a href="#">ResearchGate</a>)</li>
+<li><strong>高中實驗設計</strong>：用麗山校內「透明指甲油拓印法＋光學顯微鏡手機拍照」，建立 <strong>300–400 張</strong>校園常見植物（如鴨跖草／構樹／颱風草）開閉氣孔資料集，使用免費 <strong>Roboflow</strong> 人工標註；在免費 Google Colab 訓練輕量 <strong>YOLOv8-nano</strong>，① 比較有無 CLAHE 亮度強化對 mAP 指標之提升；② <strong>將 AI 自動計算結果與 2 位人類組員在 ImageJ 的人工數值做 Bland–Altman 一致性與時間效率對比</strong>；③ 實際套用於「正常澆水 vs 停水乾旱 5 天」組驗證生理趨勢。</li>
+<li><strong>器材與預算（約 NT$ 300–800）</strong>：指甲油與膠帶、校內顯微鏡＋手機轉接夾、免費 Google Colab 與 Roboflow。</li>
+<li><strong>大臺北對應教授</strong>：<strong>郭彥甫 特聘教授</strong>（臺大生機系，機器學習與機器視覺實驗室 Toolmen Lab，<a href="https://www.bime.ntu.edu.tw">bime.ntu.edu.tw</a>）、<strong>林盈仲 副教授</strong>（臺大生科系暨植科所，植物解剖）。</li>
+<li><strong>一年時程</strong>：Phase 1 拍滿 200 張拓印照片並完成標註 → 寒假跑通 Colab 第一版模型並測人工誤差 MVP → Phase 3 補充 200 張跨葉種資料＋實測乾旱脅迫開閉比率 → 暑假封裝成簡易網頁展示工具（Gradio/Streamlit）。</li>
+<li><strong>倫理／SRC</strong>：<strong>全植物＋開源運算，零倫理門檻、100% 校內完成</strong>。</li>
+</ul>
+<h3 id="c-h5">C3｜視覺顯著性模型（Saliency Map）量化蛇類與昆蟲擬態花紋在自然背景之偽裝效益</h3>
+<ul>
+<li><strong>承襲基礎</strong>：<code>zoo-27</code>（第 19 屆 GAN 擬態生物辨別，原研究 GAN 僅生成數字、未完成）、<code>zoo-44</code>（模擬毒蛇花紋）、<code>soc-06</code>（毒蛇恐懼程度）。</li>
+<li><strong>建議題目</strong>：結合色彩距離量化與電腦視覺顯著性熱圖評估臺灣毒蛇與無毒擬態蛇花紋在多樣落葉背景下的警戒與偽裝權衡<br />
+<em>(Visual Saliency Mapping and Color-Distance Metrics to Quantify Aposematism vs. Camouflage Trade-offs in Taiwanese Snakes Across Natural Backgrounds)</em></li>
+<li><strong>對應學門與 SDGs</strong>：<code>ANIM</code> / <code>CBIO</code>｜<strong>SDG 15</strong>。</li>
+<li><strong>研究切角</strong>：回應第 27 屆現有《在自然棲地中越醒目的蛇：警戒色與反捕食防禦》構想！改用<strong>免訓練大數據、可解釋的傳統影像演算法（OpenCV Spectral Residual / Itti–Koch Saliency Map ＋ CIELAB 色差 ΔE）</strong>，直接算出不同蛇種花紋在不同森林光影下的「<strong>被看見機率</strong>」，再與人類受試者快速搜尋反應時（Visual Search Task）驗證！</li>
+<li><strong>高中實驗設計</strong>：蒐集合法授權公開生態照片（雨傘節、赤尾青竹絲、龜殼花、紅斑蛇等）與麗山／金面山實拍多種背景（乾枯落葉、青苔岩面、柏油路），合成標準尺度影像；① 計算 AI 顯著性分數與色差 ΔE；② 邀請 25 位簽署同意書同學進行「1 秒找蛇」電腦測試，檢驗 <strong>AI 顯著性分數是否能精準預測人類搜尋反應時間</strong>（<em>R²</em> 相關驗證）。</li>
+<li><strong>器材與預算（約 NT$ 0–500）</strong>：Python / OpenCV / PsychoPy 全免費、校內電腦教室。</li>
+<li><strong>大臺北對應教授</strong>：<strong>林思民 教授</strong>（臺師大生科系，兩棲爬蟲擬態與演化）、<strong>徐宏民 教授</strong>（臺大資工系，電腦視覺）、<strong>葉素玲 教授</strong>（臺大心理系，視覺注意力與搜尋）。</li>
+<li><strong>一年時程</strong>：Phase 1 收集合法背景圖與寫顯著性腳本 → 寒假完成 6 種蛇 × 3 種背景運算 MVP → Phase 3 完成人類視覺搜尋交叉驗證（含知情同意書）→ 暑假統整「警戒色 vs 偽裝」演化權衡模型。</li>
+<li><strong>倫理／SRC</strong>：<strong>零接觸真實毒蛇！</strong>完全以合法照片與電腦模擬完成，極度安全且直接升級第 27 屆現有題目。</li>
+</ul>
+<h3 id="c-h6">C4｜ESP32-CAM 低功耗太陽能校園微棲地自動縮時監測與異常預警系統</h3>
+<ul>
+<li><strong>承襲基礎</strong>：<code>inv-03</code>（Arduino 智慧巢箱監測）、<code>bot-16/17</code>（姑婆芋積水）、<code>eco-02</code>（生態池）。</li>
+<li><strong>建議題目</strong>：低成本 ESP32-CAM 結合微氣候感測器建置校園微棲地（鳥巢箱／姑婆芋積水／植物生長）自動縮時監測與資料即時上傳系統<br />
+<em>(Low-Cost Solar-Powered ESP32-CAM and Sensor Node for Automated Timelapse Monitoring of Campus Microhabitats)</em></li>
+<li><strong>對應學門與 SDGs</strong>：<code>ETSD</code> / <code>ANIM</code> / <code>PLNT</code>｜<strong>SDG 15</strong>（長期生態觀測工具）。</li>
+<li><strong>高中實驗設計</strong>：用平價 <strong>ESP32-CAM＋DHT22 溫濕度＋BH1750 光照＋簡易雨量/水位感測器</strong>製作防水小盒（結合校內 3D 列印外殼與小太陽能板＋18650 鋰電池），設定 <strong>Deep-Sleep 深度休眠</strong>每 10 分鐘喚醒拍照並將溫濕度紀錄寫入 Google Sheets（或 SD 卡）；比較「休眠週期」對續航力（天數）的影響，並實際部署於校園生態池或植物盆栽 <strong>連續穩定運作 30 天</strong>，同步分析微氣候突變與植物生長/水位變化。</li>
+<li><strong>器材與預算（約 NT$ 1,500–2,800）</strong>：ESP32-CAM（NT$ 250）、DHT22/BME280（NT$ 150）、小太陽能板＋充電模組（NT$ 400）、18650 電池盒、防水電工接線盒、microSD 卡、校內 3D 列印支架。</li>
+<li><strong>大臺北對應教授</strong>：<strong>郭彥甫 特聘教授</strong>（臺大生機系，智慧感測與微控制器）、<strong>李綱 教授</strong>（臺大機械系，機電整合與邊緣感測）。</li>
+<li><strong>一年時程</strong>：Phase 1 完成麵包板接線與 SD 卡/Google Sheets 上傳 → 寒假完成防水盒與「室內 7 天耗電續航 MVP」→ Phase 3（3–5 月梅雨季）部署校園實測 30 天檢驗穩定度與漏失率 → 暑假產出完整自動化圖表與開源硬體設計圖。</li>
+<li><strong>倫理／SRC</strong>：<strong>注意電池戶外防水與防曬散熱安全</strong>，切勿於梅雨雷擊期間在高處危險點位裝設；攝影角度避開行人臉部隱私區。</li>
+</ul>
+<hr />
+<h2 id="c-h7">三、自動姿態追蹤、公民科學儀表板與視覺人因組（C5–C8）</h2>
+<h3 id="c-h8">C5｜OpenCV／DeepLabCut 自動化量化水生生物軌跡與環境壓力反應</h3>
+<ul>
+<li><strong>承襲基礎</strong>：<code>zoo-47</code>（孔雀魚認知記憶）、<code>zoo-35</code>（蝌蚪游泳速度）、<code>eng-10</code>（微塑膠與水蚤）。</li>
+<li><strong>建議題目</strong>：運用無標記影像追蹤自動化量化不同水溫或微弱震動噪音下水蚤／孔雀魚之游泳速率、路徑曲折度與空間偏好熱圖<br />
+<em>(Automated Markerless Tracking of Aquatic Model Organisms to Quantify Behavioral Responses to Temperature and Acoustic Disturbance)</em></li>
+<li><strong>對應學門與 SDGs</strong>：<code>ANIM</code> / <code>CBIO</code>｜<strong>SDG 14</strong>（水下生態噪音與暖化）。</li>
+<li><strong>高中實驗設計</strong>：用<strong>白底圓盤／長型透明槽＋固定俯拍架</strong>（避開反光！），以 <strong>OpenCV 背景減除法（免重度訓練！）</strong> 或免費 <strong>DeepLabCut/Tracker</strong> 自動擷取每幀座標 <code>(x, y)</code>；優先推薦使用<strong>無脊椎大型水蚤（<em>Daphnia</em>）</strong>（零脊椎動物審查門檻！）測試不同水溫（20°C / 25°C / 30°C）與低頻微震動（手機播音置於水槽旁）下之平均速率、靜止時間佔比與<strong>路徑曲折度（總路長 ÷ 直線位移）</strong>。若用孔雀魚則須先確認校內動物倫理規範。</li>
+<li><strong>器材與預算（約 NT$ 800–1,500）</strong>：透明壓克力槽、LED 均勻平板背光（減少陰影反光）、手機腳架、加熱棒/冰袋控溫、水蚤培養瓶（校內/水族館）。</li>
+<li><strong>大臺北對應教授</strong>：<strong>廖弘源 特聘研究員團隊</strong>（中研院資訊所，深度學習動物行為分析）、<strong>吳忠信 教授</strong>（臺師大生科系，神經與行為生理）。</li>
+<li><strong>一年時程</strong>：Phase 1 練習 OpenCV 背景減除追蹤移動圓點並測誤差 → 寒假完成背光拍攝架與 3 組水溫 MVP → Phase 3 完成溫度×噪音雙因子（<em>n</em> = 10 隻獨立重複）→ 暑假計算人工幀檢查誤差率與繪製游泳熱圖。</li>
+<li><strong>倫理／SRC</strong>：<strong>優先選用大型水蚤（無脊椎）</strong>免除複雜脊椎動物 SRC 審查且繁殖快速、重複數充足。</li>
+</ul>
+<h3 id="c-h9">C6｜SuperAnimal 預訓練模型搭配時間序列熵值分析圈養動物刻板行為</h3>
+<ul>
+<li><strong>承襲基礎</strong>：<code>soc-07</code>（第 24 屆北市科展佳作：臺日動物園動物刻板行為比較）。</li>
+<li><strong>建議題目</strong>：結合 SuperAnimal 無標記姿態模型與重複週期性分析驗證動物園圈養動物刻板行為之自動化辨識邊界<br />
+<em>(Validating SuperAnimal Pose Estimation and Periodicity Metrics for Automated Detection of Stereotypic Behavior in Captive Wildlife)</em></li>
+<li><strong>對應學門與 SDGs</strong>：<code>ANIM</code> / <code>CBIO</code>｜<strong>SDG 15</strong>（動物福祉）。</li>
+<li><strong>2020–2026 研究依據</strong>：Ye et al. (2024, <em>Nature Communications</em>) 發表 <strong>SuperAnimal</strong> 跨物種零樣本基礎姿態模型，大幅降低非模式動物園物種之人工標註門檻。(<a href="#">DeepLabCut</a>)</li>
+<li><strong>高中實驗設計</strong>：蒐集合法公開動物園直播片段或向<strong>臺北市立動物園</strong>申請非侵入定點拍攝，比較平日離峰 vs 假日人潮高峰期之動物踱步/晃頭行為；① 兩位組員雙盲完成人工 Ethogram 行為譜標註（黃金標準）；② 以免費 Colab 跑 SuperAnimal 輸出關節座標並計算<strong>自相關週期峰值與香農行為熵 H'</strong>；③ <strong>誠實分析 AI 在遮擋、逆光或轉身情境下的追蹤失敗率</strong>。</li>
+<li><strong>器材與預算（約 NT$ 0–1,200）</strong>：免費 Google Colab、合法錄影檔或手機腳架、手持分貝計。</li>
+<li><strong>大臺北對應教授</strong>：<strong>陳祝嵩 教授</strong>（臺大資工系／中研院資訊所，姿態追蹤）、<strong>廖弘源 特聘研究員團隊</strong>（中研院資訊所）、<strong>臺北市立動物園保育研究中心</strong>（場域與福祉諮詢）。</li>
+<li><strong>一年時程</strong>：Phase 1 確認合法影片來源並定義行為譜 → 寒假跑通 Colab 測試 3 段短片 MVP → Phase 3 完成 20–30 段不同干擾情境分析與人工一致性 Cohen's Kappa → 暑假撰寫 AI 動物福祉應用邊界建議。</li>
+<li><strong>倫理／SRC</strong>：<strong>全非侵入公開／定點遠距錄影</strong>，不接觸動物、不干擾遊客。</li>
+</ul>
+<h3 id="c-h10">C7｜整合 iNaturalist 公民科學資料庫與 AI 辨識之金面山物候儀表板</h3>
+<ul>
+<li><strong>承襲基礎</strong>：<code>eco-04/05/09/10</code>（麗山蝴蝶、蛾類、蜘蛛與校園生物相調查）。</li>
+<li><strong>建議題目</strong>：整合 iNaturalist 公民科學資料與遷移學習模型建置內湖金面山常見蝴蝶／外來入侵植物辨識與氣候物候變遷分析<br />
+<em>(Integrating iNaturalist Citizen Science Data with Transfer Learning to Track Phenological Shifts of Butterflies and Invasive Plants in Jinmianshan)</em></li>
+<li><strong>對應學門與 SDGs</strong>：<code>CBIO</code> / <code>EAEV</code>｜<strong>SDG 13</strong>（氣候變遷物候）、<strong>SDG 15</strong>。</li>
+<li><strong>高中實驗設計</strong>：① 透過免費 <strong>iNaturalist API</strong> 擷取過去 5–10 年臺北市內湖區「研究級（Research Grade）」蝴蝶或外來植物（如小花蔓澤蘭、咸豐草）紀錄，結合中央氣象署內湖月均溫/雨量，以 Python 分析<strong>首次高峰出現月份是否隨暖冬提早（物候偏移）</strong>；② 另用 <strong>Teachable Machine / MobileNetV2 遷移學習</strong>訓練 6–10 種麗山常見物種辨識模型，<strong>刻意放入「校園實際逆光/複雜背景實拍圖 100 張」測試跨網域準確度衰減</strong>，最後做成免費互動式 <strong>Streamlit 生態儀表板</strong>。</li>
+<li><strong>器材與預算（約 NT$ 0–500）</strong>：完全免費（iNaturalist API、氣象署開放資料、Colab、Streamlit Cloud）。</li>
+<li><strong>大臺北對應教授</strong>：<strong>李培芬 教授</strong>（臺大生態演化所，生態資料庫與空間分析）、<strong>林仲平 教授</strong>（臺師大生科系，蝴蝶/昆蟲演化與生態）。</li>
+<li><strong>一年時程</strong>：Phase 1 抓取 API 資料與清理「觀察者偏誤（Sampling Bias）」→ 寒假完成氣溫 vs 出現高峰迴歸 MVP → Phase 3 拍 100 張實地測試照驗模型泛化能力 → 暑假部署簡易互動網頁。</li>
+<li><strong>倫理／SRC</strong>：<strong>全開放資料＋校園拍照，零倫理門檻、預算幾乎為 0</strong>，特別適合想結合「資料科學＋麗山公民科學」的學生！</li>
+</ul>
+<h3 id="c-h11">C8｜MediaPipe 眼動關鍵點與隨機森林模型評估圖表排版之視覺疲勞</h3>
+<ul>
+<li>
+<p><strong>承襲基礎</strong>：<code>soc-01</code>（微表情分析）、<code>soc-03/04/05</code>（赫曼方格與視錯覺）。</p>
+<blockquote>
+<p>⚠️ <strong>原報告核對更正（2026-12-19）</strong>：WebGazer 平均誤差約 4°，不足以量化精細注視；建議改用頭姿/眨眼頻率，並須知情同意（含家長同意）。</p>
+</blockquote>
+</li>
+<li>
+<p><strong>建議題目</strong>：運用 MediaPipe 人臉網格追蹤眨眼頻率與注視穩定度搭配可解釋隨機森林模型評估不同科普圖表排版之視覺疲勞度<br />
+<em>(Using MediaPipe Face Mesh and Interpretable Random Forests to Assess Visual Fatigue Across Scientific Chart Layouts)</em></p>
+</li>
+<li><strong>對應學門與 SDGs</strong>：<code>BEHA</code> / <code>CBIO</code>｜<strong>SDG 3</strong>（數位學習視覺保健）。</li>
+<li><strong>高中實驗設計</strong>：用免費 <strong>MediaPipe Face Mesh</strong> 擷取網路攝影機畫面中之<strong>眼睛長寬比（EAR，自動算眨眼率）</strong>與視線方向變化（不錄存受試者原臉影片，只存數值指標以保隱私！）；設計 3 種科學閱讀版面（高對比暗底／低對比灰底／高密度小字對照），讓 25–30 位簽署同意書同學各閱讀 3 分鐘並回答簡易理解題＋疲勞量表；最後用 Python <strong>隨機森林（Random Forest）</strong>評估哪些客觀特徵（眨眼下降率、視線偏移、答對率）最能區分視覺疲勞，並呈現<strong>特徵重要性（Feature Importance）</strong>而非只講黑盒準確度。</li>
+<li><strong>器材與預算（約 NT$ 0–800）</strong>：校內筆電＋1080p 網路攝影機、Python / MediaPipe / scikit-learn（全免費）。</li>
+<li><strong>大臺北對應教授</strong>：<strong>簡郁芩 副教授</strong>（臺師大心輔系，眼動與閱讀歷程，<strong>麗山名冊</strong>）、<strong>林正昌 教授</strong>（臺師大心輔系，統計與實驗心理，<strong>麗山名冊</strong>）、<strong>陳建中 教授</strong>（臺大心理系，空間視覺）。</li>
+<li><strong>一年時程</strong>：Phase 1 寫完 MediaPipe EAR 偵測程式＋<strong>11 月完成 IRB 知情同意與去識別化流程</strong> → 寒假以組員校準眨眼偵測誤差（對比人工計數）MVP → Phase 3 收滿 25–30 位同學閱讀數據 → 暑假分析特徵重要性與給同學的數位簡報護眼準則。</li>
+<li><strong>倫理／SRC</strong>：<strong>涉及人類受試者，必須事前簽署家長/本人知情同意書，且程式端「即時轉存數值、絕不儲存人臉影像檔」</strong>！</li>
+</ul>
+<hr />
+<h2 id="c-h12">四、專冊 C（8 組 AI 資訊與生物自動化）總覽速查表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">代號</th>
+<th style="text-align: left;">主題核心</th>
+<th style="text-align: center;">技術主軸</th>
+<th style="text-align: center;">預算 (NT$)</th>
+<th style="text-align: center;">校內自主度</th>
+<th style="text-align: left;">首選大臺北教授／機構</th>
+<th style="text-align: center;">推薦度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>C1</strong></td>
+<td style="text-align: left;">BirdNET 鳥鳴節律與噪音</td>
+<td style="text-align: center;">生物聲學 AI</td>
+<td style="text-align: center;">1,500–2,500</td>
+<td style="text-align: center;"><strong>100%</strong></td>
+<td style="text-align: left;">中研院<strong>林子皓</strong>、臺師大<strong>吳忠信</strong></td>
+<td style="text-align: center;"><strong>★★★★★（首推）</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>C2</strong></td>
+<td style="text-align: left;">YOLOv8-nano 氣孔自動量測</td>
+<td style="text-align: center;">電腦視覺</td>
+<td style="text-align: center;">300–800</td>
+<td style="text-align: center;"><strong>100%</strong></td>
+<td style="text-align: left;">臺大<strong>郭彥甫</strong>／<strong>林盈仲</strong></td>
+<td style="text-align: center;"><strong>★★★★★（首推）</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>C3</strong></td>
+<td style="text-align: left;">顯著性熱圖量化蛇類警戒色</td>
+<td style="text-align: center;">影像演算法</td>
+<td style="text-align: center;">0–500</td>
+<td style="text-align: center;"><strong>100%</strong></td>
+<td style="text-align: left;">臺師大<strong>林思民</strong>、臺大<strong>徐宏民</strong>／<strong>葉素玲</strong></td>
+<td style="text-align: center;"><strong>★★★★★（銜接 27 屆）</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>C4</strong></td>
+<td style="text-align: left;">ESP32-CAM 太陽能微棲地監測</td>
+<td style="text-align: center;">IoT 自動化</td>
+<td style="text-align: center;">1,500–2,800</td>
+<td style="text-align: center;"><strong>100%</strong></td>
+<td style="text-align: left;">臺大<strong>郭彥甫</strong>／<strong>李綱</strong></td>
+<td style="text-align: center;">★★★★☆</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>C5</strong></td>
+<td style="text-align: left;">OpenCV 水蚤游泳熱圖與熵值</td>
+<td style="text-align: center;">軌跡追蹤</td>
+<td style="text-align: center;">800–1,500</td>
+<td style="text-align: center;"><strong>100%</strong></td>
+<td style="text-align: left;">中研院<strong>廖弘源</strong>、臺師大<strong>吳忠信</strong></td>
+<td style="text-align: center;">★★★★☆</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>C6</strong></td>
+<td style="text-align: left;">SuperAnimal 刻板行為驗證</td>
+<td style="text-align: center;">姿態基礎模型</td>
+<td style="text-align: center;">0–1,200</td>
+<td style="text-align: center;"><strong>95%</strong></td>
+<td style="text-align: left;">臺大<strong>陳祝嵩</strong>、中研院<strong>廖弘源</strong>、<strong>動物園</strong></td>
+<td style="text-align: center;"><strong>★★★★★</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>C7</strong></td>
+<td style="text-align: left;">iNaturalist 物候儀表板</td>
+<td style="text-align: center;">資料科學/AI</td>
+<td style="text-align: center;">0–500</td>
+<td style="text-align: center;"><strong>100%</strong></td>
+<td style="text-align: left;">臺大<strong>李培芬</strong>、臺師大<strong>林仲平</strong></td>
+<td style="text-align: center;"><strong>★★★★★（零成本）</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>C8</strong></td>
+<td style="text-align: left;">MediaPipe 閱讀視覺疲勞模型</td>
+<td style="text-align: center;">可解釋 ML</td>
+<td style="text-align: center;">0–800</td>
+<td style="text-align: center;"><strong>95%</strong></td>
+<td style="text-align: left;">臺師大<strong>簡郁芩</strong>／<strong>林正昌</strong>、臺大<strong>陳建中</strong></td>
+<td style="text-align: center;">★★★★☆（需 IRB）</td>
+</tr>
+</tbody>
+</table>
